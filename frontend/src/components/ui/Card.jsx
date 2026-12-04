@@ -34,7 +34,7 @@ export const Card = ({ children, className, ...props }) => {
           background: useMotionTemplate`
             radial-gradient(
               450px circle at ${mouseX}px ${mouseY}px,
-              rgba(0, 224, 255, 0.12),
+              rgba(198, 255, 46, 0.12),
               transparent 80%
             )
           `,
@@ -48,7 +48,7 @@ export const Card = ({ children, className, ...props }) => {
           background: useMotionTemplate`
             radial-gradient(
               120px circle at ${mouseX}px ${mouseY}px,
-              rgba(0, 224, 255, 0.35),
+              rgba(198, 255, 46, 0.35),
               transparent 100%
             )
           `,

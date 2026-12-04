@@ -31,11 +31,11 @@ const ChatBubble = ({ msg, index }) => {
       className={`flex gap-3 ${isUser ? 'flex-row-reverse' : ''}`}
     >
       <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
-        isUser ? 'bg-white/10 border border-white/15' : 'bg-[#00E0FF]/10 border border-[#00E0FF]/20'
+        isUser ? 'bg-white/10 border border-white/15' : 'bg-[#C6FF2E]/10 border border-[#C6FF2E]/20'
       }`}>
         {isUser
           ? <User className="w-3.5 h-3.5 text-gray-400" />
-          : <Bot className="w-3.5 h-3.5 text-[#00E0FF]" />
+          : <Bot className="w-3.5 h-3.5 text-[#C6FF2E]" />
         }
       </div>
       <div className={`max-w-[75%] px-4 py-3 rounded-2xl text-sm leading-relaxed font-light ${
@@ -57,7 +57,7 @@ export const ChatbotPreviewSection = () => {
       {/* Ambient glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[-100px] left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full opacity-[0.07]"
-          style={{ background: 'radial-gradient(circle, #00E0FF 0%, transparent 70%)', filter: 'blur(100px)' }} />
+          style={{ background: 'radial-gradient(circle, #C6FF2E 0%, transparent 70%)', filter: 'blur(100px)' }} />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -69,10 +69,10 @@ export const ChatbotPreviewSection = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#00E0FF]/20 bg-[#00E0FF]/5 mb-6"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C6FF2E]/20 bg-[#C6FF2E]/5 mb-6"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#00E0FF]" />
-              <span className="text-xs font-bold uppercase tracking-[0.15em] text-[#00E0FF]">Gemini AI Powered</span>
+              <Sparkles className="w-3.5 h-3.5 text-[#C6FF2E]" />
+              <span className="text-xs font-bold uppercase tracking-[0.15em] text-[#C6FF2E]">Gemini AI Powered</span>
             </motion.div>
 
             <motion.h2
@@ -105,7 +105,7 @@ export const ChatbotPreviewSection = () => {
               onClick={() => navigate('/chat')}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="group flex items-center gap-3 px-7 py-4 rounded-full bg-white text-black font-bold text-sm uppercase tracking-widest hover:bg-neonCyan transition-colors duration-300 shadow-[0_8px_30px_rgba(255,255,255,0.1)] hover:shadow-[0_8px_30px_rgba(0,224,255,0.2)]"
+              className="group flex items-center gap-3 px-7 py-4 rounded-full bg-white text-black font-bold text-sm uppercase tracking-widest hover:bg-neonCyan transition-colors duration-300 shadow-[0_8px_30px_rgba(255,255,255,0.1)] hover:shadow-[0_8px_30px_rgba(198,255,46,0.2)]"
             >
               <MessageSquare className="w-4 h-4" />
               Start a Conversation
@@ -126,7 +126,7 @@ export const ChatbotPreviewSection = () => {
                 background: 'rgba(255,255,255,0.02)',
                 border: '1px solid rgba(255,255,255,0.08)',
                 backdropFilter: 'blur(20px)',
-                boxShadow: '0 40px 80px rgba(0,0,0,0.6), 0 0 40px rgba(0,224,255,0.04)',
+                boxShadow: '0 40px 80px rgba(0,0,0,0.6), 0 0 40px rgba(198,255,46,0.04)',
               }}
             >
               {/* Window chrome */}
@@ -138,11 +138,11 @@ export const ChatbotPreviewSection = () => {
                 </div>
                 <div className="flex-1 flex items-center justify-center">
                   <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/8">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#39FF14] animate-pulse" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#C6FF2E] animate-pulse" />
                     <span className="text-[11px] text-gray-400 font-medium">FitWala AI — Live</span>
                   </div>
                 </div>
-                <Bot className="w-4 h-4 text-[#00E0FF]" />
+                <Bot className="w-4 h-4 text-[#C6FF2E]" />
               </div>
 
               {/* Messages */}
@@ -159,8 +159,8 @@ export const ChatbotPreviewSection = () => {
                   transition={{ delay: 1.3 }}
                   className="flex gap-3"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-[#00E0FF]/10 border border-[#00E0FF]/20 flex items-center justify-center shrink-0">
-                    <Bot className="w-3.5 h-3.5 text-[#00E0FF]" />
+                  <div className="w-7 h-7 rounded-lg bg-[#C6FF2E]/10 border border-[#C6FF2E]/20 flex items-center justify-center shrink-0">
+                    <Bot className="w-3.5 h-3.5 text-[#C6FF2E]" />
                   </div>
                   <div className="px-4 py-3 rounded-2xl rounded-tl-sm border border-white/8 bg-black/50 flex items-center gap-1.5">
                     {[0, 0.15, 0.3].map((delay, i) => (
@@ -180,12 +180,12 @@ export const ChatbotPreviewSection = () => {
                 className="p-4 border-t border-white/5 cursor-pointer group"
                 onClick={() => navigate('/chat')}
               >
-                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/3 border border-white/8 group-hover:border-[#00E0FF]/30 transition-colors duration-300">
+                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/3 border border-white/8 group-hover:border-[#C6FF2E]/30 transition-colors duration-300">
                   <span className="flex-1 text-gray-600 text-sm font-light group-hover:text-gray-400 transition-colors">
                     Ask anything about fitness &amp; nutrition…
                   </span>
-                  <div className="w-8 h-8 rounded-lg bg-[#00E0FF]/10 group-hover:bg-[#00E0FF] flex items-center justify-center transition-colors duration-300">
-                    <ArrowRight className="w-4 h-4 text-[#00E0FF] group-hover:text-black transition-colors" />
+                  <div className="w-8 h-8 rounded-lg bg-[#C6FF2E]/10 group-hover:bg-[#C6FF2E] flex items-center justify-center transition-colors duration-300">
+                    <ArrowRight className="w-4 h-4 text-[#C6FF2E] group-hover:text-black transition-colors" />
                   </div>
                 </div>
               </div>

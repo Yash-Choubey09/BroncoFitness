@@ -32,7 +32,7 @@ const Waveforms = () => {
     return Array.from({ length: lineCount }).map((_, i) => {
       const positions = new Float32Array(pointsPerLine * 3);
       const isCyan = i % 2 === 0;
-      const color = isCyan ? '#00E0FF' : (i % 3 === 0 ? '#39FF14' : '#8A2BE2');
+      const color = isCyan ? '#C6FF2E' : (i % 3 === 0 ? '#C6FF2E' : '#F2EFE6');
       const opacity = 0.15 + Math.random() * 0.3;
       // Randomize speed, amplitude, and frequency for organic feel
       const speed = 0.5 + Math.random() * 0.8;
@@ -152,7 +152,7 @@ const DataParticles = () => {
       </bufferGeometry>
       <pointsMaterial
         size={0.04}
-        color="#00E0FF"
+        color="#C6FF2E"
         transparent
         opacity={0.3}
         blending={THREE.AdditiveBlending}

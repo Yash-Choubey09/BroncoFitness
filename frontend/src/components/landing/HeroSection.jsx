@@ -27,11 +27,11 @@ const WordReveal = ({ text, className, delay = 0 }) => {
 const AuroraBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
     <div className="absolute top-[-20%] left-[-10%] w-[700px] h-[700px] rounded-full opacity-[0.13]"
-      style={{ background: 'radial-gradient(circle, #00E0FF 0%, transparent 70%)', filter: 'blur(90px)' }} />
+      style={{ background: 'radial-gradient(circle, #C6FF2E 0%, transparent 70%)', filter: 'blur(90px)' }} />
     <div className="absolute top-[10%] right-[-15%] w-[600px] h-[600px] rounded-full opacity-[0.10]"
-      style={{ background: 'radial-gradient(circle, #8A2BE2 0%, transparent 70%)', filter: 'blur(90px)' }} />
+      style={{ background: 'radial-gradient(circle, #F2EFE6 0%, transparent 70%)', filter: 'blur(90px)' }} />
     <div className="absolute bottom-[-10%] left-[30%] w-[500px] h-[500px] rounded-full opacity-[0.06]"
-      style={{ background: 'radial-gradient(circle, #39FF14 0%, transparent 70%)', filter: 'blur(100px)' }} />
+      style={{ background: 'radial-gradient(circle, #C6FF2E 0%, transparent 70%)', filter: 'blur(100px)' }} />
 
     {/* Grid lines */}
     <div className="absolute inset-0 opacity-[0.025]"
@@ -102,7 +102,7 @@ const ProductVisualization = () => (
     {/* Central glow */}
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
       <div className="w-[380px] h-[380px] rounded-full opacity-15"
-        style={{ background: 'radial-gradient(circle, #00E0FF 0%, transparent 60%)', filter: 'blur(60px)' }} />
+        style={{ background: 'radial-gradient(circle, #C6FF2E 0%, transparent 60%)', filter: 'blur(60px)' }} />
     </div>
 
     <motion.div
@@ -117,7 +117,7 @@ const ProductVisualization = () => (
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
         className="relative rounded-3xl p-6"
-        style={{ background: 'rgba(8,8,12,0.95)', border: '1px solid rgba(255,255,255,0.12)', backdropFilter: 'blur(24px)', boxShadow: '0 40px 80px rgba(0,0,0,0.8), 0 0 40px rgba(0,224,255,0.08)' }}
+        style={{ background: 'rgba(8,8,12,0.95)', border: '1px solid rgba(255,255,255,0.12)', backdropFilter: 'blur(24px)', boxShadow: '0 40px 80px rgba(0,0,0,0.8), 0 0 40px rgba(198,255,46,0.08)' }}
       >
         {/* Card header */}
         <div className="flex items-center justify-between mb-5">
@@ -135,7 +135,7 @@ const ProductVisualization = () => (
           {[40, 65, 50, 80, 70, 90, 60].map((h, i) => (
             <motion.div key={i}
               className="flex-1 rounded-sm"
-              style={{ background: i === 5 ? 'linear-gradient(to top, #00E0FF, #8A2BE2)' : 'rgba(255,255,255,0.08)', height: `${h}%` }}
+              style={{ background: i === 5 ? 'linear-gradient(to top, #C6FF2E, #F2EFE6)' : 'rgba(255,255,255,0.08)', height: `${h}%` }}
               initial={{ scaleY: 0 }}
               animate={{ scaleY: 1 }}
               transition={{ duration: 0.5, delay: 0.8 + i * 0.05, ease: 'backOut' }}
@@ -156,7 +156,7 @@ const ProductVisualization = () => (
 
         {/* Macro row */}
         <div className="mt-4 pt-4 border-t border-white/[0.06] grid grid-cols-3 gap-2">
-          {[{label:'Protein', val:'182g', color:'#00E0FF'},{label:'Carbs', val:'240g', color:'#8A2BE2'},{label:'Fat', val:'68g', color:'#39FF14'}].map(m => (
+          {[{label:'Protein', val:'182g', color:'#C6FF2E'},{label:'Carbs', val:'240g', color:'#F2EFE6'},{label:'Fat', val:'68g', color:'#C6FF2E'}].map(m => (
             <div key={m.label} className="text-center rounded-xl py-2" style={{ background: 'rgba(255,255,255,0.03)' }}>
               <p className="text-[10px] text-gray-500 uppercase tracking-wide">{m.label}</p>
               <p className="text-sm font-black font-heading" style={{ color: m.color }}>{m.val}</p>
@@ -181,7 +181,7 @@ const ProductVisualization = () => (
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 4.5, delay: 1, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute -right-14 bottom-12 rounded-2xl p-3"
-        style={{ background: 'rgba(8,8,12,0.95)', border: '1px solid rgba(0,224,255,0.20)', backdropFilter: 'blur(16px)' }}
+        style={{ background: 'rgba(8,8,12,0.95)', border: '1px solid rgba(198,255,46,0.20)', backdropFilter: 'blur(16px)' }}
       >
         <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-0.5">AI Coach</p>
         <div className="flex items-center gap-1.5">
@@ -201,7 +201,7 @@ const BeamButton = ({ children, href, variant = 'primary' }) => {
     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="relative group">
       {isPrimary && (
         <div className="absolute -inset-0.5 rounded-full opacity-60 group-hover:opacity-100 transition-opacity duration-300 blur-sm"
-          style={{ background: 'linear-gradient(135deg, #00E0FF, #8A2BE2, #39FF14)', backgroundSize: '200%', animation: 'shimmer 2s linear infinite' }} />
+          style={{ background: 'linear-gradient(135deg, #C6FF2E, #F2EFE6, #C6FF2E)', backgroundSize: '200%', animation: 'shimmer 2s linear infinite' }} />
       )}
       <Link to={href}
         className={`relative flex items-center gap-2.5 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest transition-all duration-300 ${
@@ -256,7 +256,7 @@ export const HeroSection = () => {
               <span className="relative block mt-1 mb-1">
                 <motion.span
                   className="block text-transparent"
-                  style={{ backgroundClip: 'text', WebkitBackgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #00E0FF 0%, #8A2BE2 50%, #39FF14 100%)', backgroundSize: '200% auto' }}
+                  style={{ backgroundClip: 'text', WebkitBackgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #C6FF2E 0%, #F2EFE6 50%, #C6FF2E 100%)', backgroundSize: '200% auto' }}
                   animate={{ backgroundPosition: ['0% center', '200% center'] }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
                   initial={{ opacity: 0, y: 60, filter: 'blur(8px)' }}

@@ -6,7 +6,7 @@ const FEATURES = [
   {
     id: 'ai-coach',
     icon: Bot,
-    color: '#00E0FF',
+    color: '#C6FF2E',
     tag: 'AI Core',
     title: 'Neural Fitness Coach',
     description: 'Google Gemini powers your personal coach — answering complex questions about form, recovery, and protocol adaptation in real time.',
@@ -16,7 +16,7 @@ const FEATURES = [
   {
     id: 'workouts',
     icon: Dumbbell,
-    color: '#8A2BE2',
+    color: '#F2EFE6',
     tag: 'Generator',
     title: 'Smart Workout Planner',
     description: 'Hyper-personalized exercise protocols generated from your body metrics, fitness level, and weekly availability.',
@@ -26,7 +26,7 @@ const FEATURES = [
   {
     id: 'nutrition',
     icon: Apple,
-    color: '#39FF14',
+    color: '#C6FF2E',
     tag: 'Nutrition',
     title: 'Adaptive Meal Planning',
     description: 'Calorie-precise, goal-aligned nutrition plans that evolve as your body composition shifts.',
@@ -36,7 +36,7 @@ const FEATURES = [
   {
     id: 'analytics',
     icon: LineChart,
-    color: '#00E0FF',
+    color: '#C6FF2E',
     tag: 'Analytics',
     title: 'Real-Time Progress Tracking',
     description: 'Weight progression graphs, workout streaks, calorie logs — all synthesized into a clean, actionable dashboard.',
@@ -56,7 +56,7 @@ const FEATURES = [
   {
     id: 'security',
     icon: Shield,
-    color: '#8A2BE2',
+    color: '#F2EFE6',
     tag: 'Infrastructure',
     title: 'Secure & Private by Design',
     description: 'JWT-authenticated, MongoDB-backed data model. Your biometric data is encrypted and never sold.',
@@ -134,9 +134,9 @@ export const FeaturesSection = () => {
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <div className="absolute top-[-200px] right-[-200px] w-[600px] h-[600px] rounded-full opacity-8"
-          style={{ background: 'radial-gradient(circle, #8A2BE2 0%, transparent 70%)', filter: 'blur(80px)' }} />
+          style={{ background: 'radial-gradient(circle, #F2EFE6 0%, transparent 70%)', filter: 'blur(80px)' }} />
         <div className="absolute bottom-[-200px] left-[-200px] w-[600px] h-[600px] rounded-full opacity-6"
-          style={{ background: 'radial-gradient(circle, #00E0FF 0%, transparent 70%)', filter: 'blur(80px)' }} />
+          style={{ background: 'radial-gradient(circle, #C6FF2E 0%, transparent 70%)', filter: 'blur(80px)' }} />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -159,7 +159,7 @@ export const FeaturesSection = () => {
             Everything you need.
             <br />
             <span className="text-transparent"
-              style={{ WebkitBackgroundClip: 'text', backgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #00E0FF, #8A2BE2)' }}>
+              style={{ WebkitBackgroundClip: 'text', backgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #C6FF2E, #F2EFE6)' }}>
               Nothing you don't.
             </span>
           </motion.h2>

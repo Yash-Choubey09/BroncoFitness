@@ -8,7 +8,7 @@ export const Layout = ({ children }) => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="min-h-screen flex flex-col pt-20 bg-transparent relative z-10"
+      className="fw-app-layout min-h-screen flex flex-col pt-20 bg-transparent relative z-10"
     >
       <Navbar />
       <main className="flex-grow w-full">

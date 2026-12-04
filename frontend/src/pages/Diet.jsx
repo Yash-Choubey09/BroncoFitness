@@ -14,8 +14,8 @@ import { useAuth } from '../context/AuthContext';
 
 const GOAL_OPTIONS = [
   { value: 'fat loss',    label: 'Fat Loss',    icon: <Flame className="w-5 h-5" />,    color: 'text-orange-400',  bg: 'bg-orange-400/10',  border: 'border-orange-400/30',  glow: 'rgba(251,146,60,0.3)',   range: '1800–2200 kcal' },
-  { value: 'muscle gain', label: 'Muscle Gain', icon: <Dumbbell className="w-5 h-5" />, color: 'text-neonCyan',    bg: 'bg-neonCyan/10',    border: 'border-neonCyan/30',    glow: 'rgba(0,224,255,0.3)',    range: '2500–3000 kcal' },
-  { value: 'maintenance', label: 'Maintenance', icon: <Activity className="w-5 h-5" />, color: 'text-neonGreen',   bg: 'bg-neonGreen/10',   border: 'border-neonGreen/30',   glow: 'rgba(57,255,20,0.3)',    range: '2200–2500 kcal' },
+  { value: 'muscle gain', label: 'Muscle Gain', icon: <Dumbbell className="w-5 h-5" />, color: 'text-neonCyan',    bg: 'bg-neonCyan/10',    border: 'border-neonCyan/30',    glow: 'rgba(198,255,46,0.3)',    range: '2500–3000 kcal' },
+  { value: 'maintenance', label: 'Maintenance', icon: <Activity className="w-5 h-5" />, color: 'text-neonGreen',   bg: 'bg-neonGreen/10',   border: 'border-neonGreen/30',   glow: 'rgba(198,255,46,0.3)',    range: '2200–2500 kcal' },
 ];
 
 const MEAL_CONFIG = {
@@ -562,7 +562,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                 disabled={saving || loading}
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-3 px-7 py-3.5 rounded-xl font-heading uppercase tracking-widest text-sm font-bold border transition-all disabled:opacity-60 text-neonCyan border-neonCyan/30 bg-neonCyan/8 hover:bg-neonCyan/15 hover:border-neonCyan/50 hover:shadow-[0_0_20px_rgba(0,224,255,0.25)] shadow-[0_8px_32px_rgba(0,0,0,0.37)] backdrop-blur-md"
+                className="flex items-center gap-3 px-7 py-3.5 rounded-xl font-heading uppercase tracking-widest text-sm font-bold border transition-all disabled:opacity-60 text-neonCyan border-neonCyan/30 bg-neonCyan/8 hover:bg-neonCyan/15 hover:border-neonCyan/50 hover:shadow-[0_0_20px_rgba(198,255,46,0.25)] shadow-[0_8px_32px_rgba(0,0,0,0.37)] backdrop-blur-md"
               >
                 {saving ? <ButtonSpinner /> : <Save className="w-4 h-4" />}
                 {saving ? 'Saving...' : 'Save Diet Plan'}
@@ -646,7 +646,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                 disabled={loading}
                 whileHover={!loading ? { scale: 1.02, y: -2 } : {}}
                 whileTap={!loading ? { scale: 0.98 } : {}}
-                className="w-full py-4 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm transition-all disabled:opacity-60 bg-gradient-to-r from-neonGreen to-neonCyan hover:shadow-[0_0_30px_rgba(57,255,20,0.35)] flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm transition-all disabled:opacity-60 bg-gradient-to-r from-neonGreen to-neonCyan hover:shadow-[0_0_30px_rgba(198,255,46,0.35)] flex items-center justify-center gap-2"
               >
                 {loading ? <ButtonSpinner /> : <Zap className="w-4 h-4" />}
                 {loading ? 'Synthesizing…' : 'Generate Nutrition Plan'}
@@ -688,7 +688,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                     onClick={generateDiet}
                     whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 rounded-xl font-bold uppercase tracking-widest text-sm text-black bg-gradient-to-r from-neonGreen to-neonCyan shadow-[0_0_30px_rgba(57,255,20,0.3)] transition-all flex items-center gap-3"
+                    className="px-8 py-4 rounded-xl font-bold uppercase tracking-widest text-sm text-black bg-gradient-to-r from-neonGreen to-neonCyan shadow-[0_0_30px_rgba(198,255,46,0.3)] transition-all flex items-center gap-3"
                   >
                     <Zap className="w-4 h-4" /> Initialize Engine
                   </motion.button>
@@ -711,7 +711,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="w-2 h-2 rounded-full bg-neonGreen shadow-[0_0_8px_rgba(57,255,20,0.8)] animate-pulse" />
+                        <span className="w-2 h-2 rounded-full bg-neonGreen shadow-[0_0_8px_rgba(198,255,46,0.8)] animate-pulse" />
                         <h2 className="text-neonGreen text-xs font-black uppercase tracking-widest font-heading">AI Nutrition Plan Active</h2>
                       </div>
                       <p className="text-white font-bold text-lg capitalize font-heading">{dietPlan.planName || `${dietPlan.goal || goal} Protocol`}</p>
@@ -759,7 +759,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                       </div>
                     </div>
 
-                    <div className="text-center bg-black/80 backdrop-blur-xl px-12 py-8 rounded-2xl border border-neonGreen/30 shadow-[0_0_50px_rgba(57,255,20,0.12)] shrink-0">
+                    <div className="text-center bg-black/80 backdrop-blur-xl px-12 py-8 rounded-2xl border border-neonGreen/30 shadow-[0_0_50px_rgba(198,255,46,0.12)] shrink-0">
                       <p className="text-gray-500 text-xs uppercase tracking-widest font-bold mb-2">Daily Total</p>
                       <span className="text-6xl lg:text-7xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-neonGreen to-neonCyan block">
                         {totalCalories}

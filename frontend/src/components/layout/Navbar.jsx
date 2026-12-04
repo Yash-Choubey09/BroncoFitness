@@ -35,7 +35,7 @@ export const Navbar = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed w-full z-50 top-0 transition-all duration-500 ${
+        className={`fw-navbar fixed w-full z-50 top-0 transition-all duration-500 ${
           isScrolled
             ? 'bg-black/85 backdrop-blur-2xl border-b border-white/[0.06] shadow-[0_1px_0_rgba(255,255,255,0.04)]'
             : 'bg-transparent border-b border-transparent'
@@ -47,16 +47,16 @@ export const Navbar = () => {
           <Link to="/" className="flex items-center gap-3 group">
             <div
               className="w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow-sm-cyan"
-              style={{ background: 'linear-gradient(135deg, rgba(0,224,255,0.15), rgba(138,43,226,0.15))', border: '1px solid rgba(0,224,255,0.25)' }}
+              style={{ background: 'linear-gradient(135deg, rgba(198,255,46,0.15), rgba(242,239,230,0.15))', border: '1px solid rgba(198,255,46,0.25)' }}
             >
-              <Zap className="w-4 h-4 text-[#00E0FF]" />
+              <Zap className="w-4 h-4 text-[#C6FF2E]" />
             </div>
             <span className="text-white font-black font-heading tracking-tight text-[17px]">
-              FitWala <span className="text-[#00E0FF]">AI</span>
+              FitWala <span className="text-[#C6FF2E]">AI</span>
             </span>
             {/* AI Online status pill */}
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-[#39FF14]/20 bg-[#39FF14]/06 text-[#39FF14]/80 ml-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#39FF14] animate-pulse" />
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-[#C6FF2E]/20 bg-[#C6FF2E]/06 text-[#C6FF2E]/80 ml-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C6FF2E] animate-pulse" />
               AI Online
             </span>
           </Link>
@@ -77,7 +77,7 @@ export const Navbar = () => {
                   <motion.div
                     layoutId="nav-pill"
                     className="absolute inset-0 rounded-full"
-                    style={{ background: 'linear-gradient(135deg, rgba(0,224,255,0.18), rgba(138,43,226,0.12))', border: '1px solid rgba(0,224,255,0.20)' }}
+                    style={{ background: 'linear-gradient(135deg, rgba(198,255,46,0.18), rgba(242,239,230,0.12))', border: '1px solid rgba(198,255,46,0.20)' }}
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
                   />
                 )}
@@ -91,12 +91,12 @@ export const Navbar = () => {
             {isAuthenticated ? (
               <>
                 <span className="flex items-center gap-1.5 text-xs text-gray-400 font-medium px-3 py-1.5 rounded-full border border-white/[0.06] bg-white/[0.02]">
-                  <User className="w-3 h-3 text-[#00E0FF]" />
+                  <User className="w-3 h-3 text-[#C6FF2E]" />
                   {user?.name?.split(' ')[0] || 'Athlete'}
                 </span>
                 <Link
                   to="/dashboard"
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white border border-white/[0.08] hover:border-[#00E0FF]/30 hover:bg-[#00E0FF]/05 transition-all"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white border border-white/[0.08] hover:border-[#C6FF2E]/30 hover:bg-[#C6FF2E]/05 transition-all"
                 >
                   <LayoutDashboard className="w-3.5 h-3.5" /> Dashboard
                 </Link>
@@ -118,11 +118,11 @@ export const Navbar = () => {
                 <div className="relative group">
                   <div
                     className="absolute -inset-0.5 rounded-full opacity-60 group-hover:opacity-100 transition-opacity duration-300 blur-sm"
-                    style={{ background: 'linear-gradient(135deg, #00E0FF, #8A2BE2)', backgroundSize: '200%', animation: 'shimmer 2s linear infinite' }}
+                    style={{ background: 'linear-gradient(135deg, #C6FF2E, #F2EFE6)', backgroundSize: '200%', animation: 'shimmer 2s linear infinite' }}
                   />
                   <Link
                     to="/signup"
-                    className="relative flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold text-black bg-white hover:bg-[#00E0FF] transition-colors duration-300"
+                    className="relative flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold text-black bg-white hover:bg-[#C6FF2E] transition-colors duration-300"
                   >
                     Get Started
                   </Link>
@@ -161,7 +161,7 @@ export const Navbar = () => {
                       : 'text-gray-400 hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
-                  <Icon className="w-4 h-4 text-[#00E0FF] opacity-70" />
+                  <Icon className="w-4 h-4 text-[#C6FF2E] opacity-70" />
                   {label}
                 </Link>
               ))}
@@ -171,7 +171,7 @@ export const Navbar = () => {
               {isAuthenticated ? (
                 <>
                   <Link to="/dashboard" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-white/[0.04]">
-                    <LayoutDashboard className="w-4 h-4 text-[#00E0FF]/70" /> Dashboard
+                    <LayoutDashboard className="w-4 h-4 text-[#C6FF2E]/70" /> Dashboard
                   </Link>
                   <button onClick={handleLogout} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-400/80 hover:bg-red-500/[0.07] text-left">
                     <LogOut className="w-4 h-4" /> Logout
@@ -180,7 +180,7 @@ export const Navbar = () => {
               ) : (
                 <>
                   <Link to="/login" className="px-4 py-3 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-white/[0.04]">Sign in</Link>
-                  <Link to="/signup" className="px-4 py-3 rounded-xl text-sm font-bold text-black text-center rounded-xl" style={{ background: 'linear-gradient(135deg, #00E0FF, #8A2BE2)' }}>Get Started</Link>
+                  <Link to="/signup" className="px-4 py-3 rounded-xl text-sm font-bold text-black text-center rounded-xl" style={{ background: 'linear-gradient(135deg, #C6FF2E, #F2EFE6)' }}>Get Started</Link>
                 </>
               )}
             </div>

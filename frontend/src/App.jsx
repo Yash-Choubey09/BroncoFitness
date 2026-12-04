@@ -33,14 +33,14 @@ const PageLoader = () => (
   <div className="min-h-screen flex flex-col items-center justify-center bg-black gap-5">
     <div className="relative">
       <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
-        style={{ background: 'linear-gradient(135deg, rgba(0,224,255,0.15), rgba(138,43,226,0.15))', border: '1px solid rgba(0,224,255,0.25)' }}>
-        <Zap className="w-7 h-7 text-[#00E0FF]" />
+        style={{ background: 'linear-gradient(135deg, rgba(198,255,46,0.15), rgba(242,239,230,0.15))', border: '1px solid rgba(198,255,46,0.25)' }}>
+        <Zap className="w-7 h-7 text-[#C6FF2E]" />
       </div>
       <div className="absolute -inset-1 rounded-2xl animate-spin"
-        style={{ background: 'conic-gradient(from 0deg, transparent 0%, #00E0FF 20%, transparent 40%)', opacity: 0.4 }} />
+        style={{ background: 'conic-gradient(from 0deg, transparent 0%, #C6FF2E 20%, transparent 40%)', opacity: 0.4 }} />
     </div>
     <div className="flex flex-col items-center gap-1">
-      <p className="text-white font-bold text-sm font-heading">FitWala <span className="text-[#00E0FF]">AI</span></p>
+      <p className="text-white font-bold text-sm font-heading">FitWala <span className="text-[#C6FF2E]">AI</span></p>
       <p className="text-gray-600 text-[11px] uppercase tracking-widest">Loading…</p>
     </div>
   </div>
@@ -80,7 +80,7 @@ function AppInner() {
   useLenis();
   return (
     <Router>
-      <div className="min-h-screen bg-black text-white font-sans selection:bg-neonCyan/30 font-light relative overflow-hidden">
+      <div className="fitness-theme min-h-screen bg-black text-white font-sans selection:bg-neonCyan/30 font-light relative overflow-hidden">
         <ScrollProgress />
         <CustomCursor />
         <BackgroundEffects />

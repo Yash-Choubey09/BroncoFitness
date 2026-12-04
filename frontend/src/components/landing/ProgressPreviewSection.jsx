@@ -7,11 +7,12 @@ const DATA = [42, 56, 51, 68, 72, 80, 88, 97]; // performance % values
 
 const StatPill = ({ icon: Icon, label, value, color, delay }) => (
   <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
+    initial={{ opacity: 0, scale: 0.8, y: 30 }}
+    whileInView={{ opacity: 1, scale: 1, y: 0 }}
     viewport={{ once: true }}
-    transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-    className="flex items-center gap-3 px-4 py-3 rounded-2xl border border-white/8 bg-black/40 backdrop-blur-sm"
+    transition={{ type: "spring", stiffness: 300, damping: 20, delay }}
+    whileHover={{ scale: 1.05, y: -4 }}
+    className="flex items-center gap-3 px-4 py-3 rounded-2xl border border-white/8 bg-black/40 backdrop-blur-sm cursor-pointer"
   >
     <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
       style={{ background: `${color}15`, border: `1px solid ${color}25` }}>
@@ -31,9 +32,9 @@ const AnimatedBar = ({ height, isHighlight, index, inView }) => (
         className="w-full rounded-t-lg"
         style={{
           background: isHighlight
-            ? 'linear-gradient(to top, #00E0FF, #8A2BE2)'
+            ? 'linear-gradient(to top, #C6FF2E, #F2EFE6)'
             : 'rgba(255,255,255,0.06)',
-          boxShadow: isHighlight ? '0 -4px 20px rgba(0,224,255,0.3)' : 'none',
+          boxShadow: isHighlight ? '0 -4px 20px rgba(198,255,46,0.3)' : 'none',
         }}
         initial={{ height: 0 }}
         animate={{ height: inView ? `${height}%` : 0 }}
@@ -53,7 +54,7 @@ export const ProgressPreviewSection = () => {
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full opacity-[0.06]"
-          style={{ background: 'radial-gradient(ellipse, #00E0FF 0%, transparent 70%)', filter: 'blur(100px)' }} />
+          style={{ background: 'radial-gradient(ellipse, #C6FF2E 0%, transparent 70%)', filter: 'blur(100px)' }} />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -62,10 +63,10 @@ export const ProgressPreviewSection = () => {
           {/* LEFT: Chart mockup */}
           <motion.div
             ref={chartRef}
-            initial={{ opacity: 0, x: -40, scale: 0.95 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            initial={{ opacity: 0, x: -60, scale: 0.9, rotate: -2 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", stiffness: 200, damping: 20 }}
           >
             <div
               className="rounded-3xl overflow-hidden p-8"
@@ -86,9 +87,9 @@ export const ProgressPreviewSection = () => {
                   animate={{ rotate: [0, 5, -5, 0] }}
                   transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                   className="w-12 h-12 rounded-2xl flex items-center justify-center"
-                  style={{ background: 'rgba(0,224,255,0.1)', border: '1px solid rgba(0,224,255,0.2)' }}
+                  style={{ background: 'rgba(198,255,46,0.1)', border: '1px solid rgba(198,255,46,0.2)' }}
                 >
-                  <TrendingUp className="w-6 h-6 text-[#00E0FF]" />
+                  <TrendingUp className="w-6 h-6 text-[#C6FF2E]" />
                 </motion.div>
               </div>
 
@@ -108,7 +109,7 @@ export const ProgressPreviewSection = () => {
               {/* Legend */}
               <div className="flex items-center gap-4 mt-6 pt-6 border-t border-white/5">
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-sm" style={{ background: 'linear-gradient(#00E0FF, #8A2BE2)' }} />
+                  <div className="w-3 h-3 rounded-sm" style={{ background: 'linear-gradient(#C6FF2E, #F2EFE6)' }} />
                   <span className="text-[11px] text-gray-500">Current Week</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -116,7 +117,7 @@ export const ProgressPreviewSection = () => {
                   <span className="text-[11px] text-gray-500">Previous Weeks</span>
                 </div>
                 <div className="ml-auto">
-                  <span className="text-xs font-bold text-[#39FF14]">↑ 131% from Week 1</span>
+                  <span className="text-xs font-bold text-[#C6FF2E]">↑ 131% from Week 1</span>
                 </div>
               </div>
             </div>
@@ -156,8 +157,8 @@ export const ProgressPreviewSection = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <StatPill icon={Flame} label="Streak" value="14 Days" color="#F97316" delay={0.3} />
-              <StatPill icon={Activity} label="Consistency" value="92%" color="#00E0FF" delay={0.4} />
-              <StatPill icon={TrendingUp} label="Performance" value="+131%" color="#39FF14" delay={0.5} />
+              <StatPill icon={Activity} label="Consistency" value="92%" color="#C6FF2E" delay={0.4} />
+              <StatPill icon={TrendingUp} label="Performance" value="+131%" color="#C6FF2E" delay={0.5} />
             </div>
           </div>
         </div>

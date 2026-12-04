@@ -25,7 +25,7 @@ export const CTASection = () => (
   <section className="relative py-24 bg-black overflow-hidden">
     {/* Outer glow */}
     <div className="absolute inset-0 pointer-events-none"
-      style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 100%, rgba(138,43,226,0.06) 0%, transparent 70%)' }} />
+      style={{ background: 'radial-gradient(ellipse 70% 50% at 50% 100%, rgba(242,239,230,0.06) 0%, transparent 70%)' }} />
 
     <div className="max-w-5xl mx-auto px-6 lg:px-8 relative z-10">
       {/* ── Full-bleed gradient border card ── */}
@@ -34,7 +34,7 @@ export const CTASection = () => (
         <div
           className="absolute -inset-[1px] rounded-[2.5rem] z-0"
           style={{
-            background: 'linear-gradient(135deg, rgba(0,224,255,0.4), rgba(138,43,226,0.4), rgba(57,255,20,0.3), rgba(0,224,255,0.4))',
+            background: 'linear-gradient(135deg, rgba(198,255,46,0.4), rgba(242,239,230,0.4), rgba(198,255,46,0.3), rgba(198,255,46,0.4))',
             backgroundSize: '300% 300%',
             animation: 'gradient-shift 6s ease infinite',
           }}
@@ -47,7 +47,7 @@ export const CTASection = () => (
 
           {/* Top glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] pointer-events-none"
-            style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(0,224,255,0.12) 0%, transparent 70%)' }} />
+            style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(198,255,46,0.12) 0%, transparent 70%)' }} />
 
           <div className="relative z-10 px-8 py-16 sm:px-16 text-center">
             {/* Badge */}
@@ -57,10 +57,10 @@ export const CTASection = () => (
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8"
-              style={{ background: 'rgba(0,224,255,0.07)', border: '1px solid rgba(0,224,255,0.2)' }}
+              style={{ background: 'rgba(198,255,46,0.07)', border: '1px solid rgba(198,255,46,0.2)' }}
             >
-              <Zap className="w-3.5 h-3.5 text-[#00E0FF]" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#00E0FF]/80">Start Today — It's Free</span>
+              <Zap className="w-3.5 h-3.5 text-[#C6FF2E]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C6FF2E]/80">Start Today — It's Free</span>
             </motion.div>
 
             {/* Headline */}
@@ -74,7 +74,7 @@ export const CTASection = () => (
               Your strongest self
               <br />
               <span className="text-transparent"
-                style={{ WebkitBackgroundClip: 'text', backgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #00E0FF 0%, #8A2BE2 50%, #39FF14 100%)' }}>
+                style={{ WebkitBackgroundClip: 'text', backgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #C6FF2E 0%, #F2EFE6 50%, #C6FF2E 100%)' }}>
                 is one click away.
               </span>
             </motion.h2>
@@ -99,9 +99,9 @@ export const CTASection = () => (
             >
               <div className="relative group">
                 <div className="absolute -inset-0.5 rounded-full opacity-50 group-hover:opacity-100 transition-opacity duration-500 blur-sm"
-                  style={{ background: 'linear-gradient(135deg, #00E0FF, #8A2BE2, #39FF14)', backgroundSize: '200%', animation: 'shimmer 2s linear infinite' }} />
+                  style={{ background: 'linear-gradient(135deg, #C6FF2E, #F2EFE6, #C6FF2E)', backgroundSize: '200%', animation: 'shimmer 2s linear infinite' }} />
                 <Link to="/signup"
-                  className="relative flex items-center gap-3 px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest border border-white/10 bg-black text-white hover:text-[#00E0FF] transition-colors duration-300"
+                  className="relative flex items-center gap-3 px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest border border-white/10 bg-black text-white hover:text-[#C6FF2E] transition-colors duration-300"
                 >
                   Create Free Account
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

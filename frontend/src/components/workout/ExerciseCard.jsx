@@ -52,8 +52,8 @@ export const ExerciseCard = ({ exercise, isExpanded, onClick, index = 0, isAiRec
         onClick={onClick}
         className={`exercise-card tilt-card workout-card group relative cursor-pointer overflow-hidden rounded-2xl border transition-all duration-300 ${
           isExpanded
-            ? 'border-neonCyan/40 shadow-[0_0_40px_rgba(0,224,255,0.1)] z-30'
-            : 'border-white/8 hover:border-neonCyan/30 hover:z-20 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(0,224,255,0.08)]'
+            ? 'border-neonCyan/40 shadow-[0_0_40px_rgba(198,255,46,0.1)] z-30'
+            : 'border-white/8 hover:border-neonCyan/30 hover:z-20 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(198,255,46,0.08)]'
         }`}
         style={{ background: 'rgba(255,255,255,0.04)', backdropFilter: 'blur(12px)', transformOrigin: 'center center' }}
         data-cursor="hover"

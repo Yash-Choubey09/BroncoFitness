@@ -34,11 +34,11 @@ export const CustomCursor = () => {
 
     // Cursor state changes
     const onEnterHover = () => {
-      gsap.to(ring, { scale: 1.8, opacity: 0.5, borderColor: '#00E0FF', duration: 0.3, ease: 'power2.out' });
+      gsap.to(ring, { scale: 1.8, opacity: 0.5, borderColor: '#C6FF2E', duration: 0.3, ease: 'power2.out' });
       gsap.to(dot,  { scale: 1.5, duration: 0.2, ease: 'power2.out' });
     };
     const onLeaveHover = () => {
-      gsap.to(ring, { scale: 1, opacity: 0.7, borderColor: 'rgba(0,224,255,0.6)', duration: 0.4, ease: 'elastic.out(1, 0.5)' });
+      gsap.to(ring, { scale: 1, opacity: 0.7, borderColor: 'rgba(198,255,46,0.6)', duration: 0.4, ease: 'elastic.out(1, 0.5)' });
       gsap.to(dot,  { scale: 1, duration: 0.3, ease: 'elastic.out(1, 0.5)' });
     };
     const onEnterText = () => {
@@ -96,13 +96,13 @@ export const CustomCursor = () => {
           top: 0, left: 0,
           width: 8, height: 8,
           borderRadius: '50%',
-          background: '#00E0FF',
+          background: '#C6FF2E',
           pointerEvents: 'none',
           zIndex: 99999,
           opacity: 0,
           transform: 'translate(-50%, -50%)',
           willChange: 'transform',
-          boxShadow: '0 0 10px rgba(0,224,255,0.8)',
+          boxShadow: '0 0 10px rgba(198,255,46,0.8)',
         }}
       />
       {/* Outer ring — lagging */}
@@ -114,7 +114,7 @@ export const CustomCursor = () => {
           top: 0, left: 0,
           width: 38, height: 38,
           borderRadius: '50%',
-          border: '1.5px solid rgba(0,224,255,0.6)',
+          border: '1.5px solid rgba(198,255,46,0.6)',
           pointerEvents: 'none',
           zIndex: 99998,
           opacity: 0,

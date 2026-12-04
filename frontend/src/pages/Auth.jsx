@@ -8,9 +8,9 @@ import { Link } from 'react-router-dom';
 // ── Left brand panel ───────────────────────────────────────────────────────────
 const BrandPanel = ({ isLogin }) => {
   const BULLETS = [
-    { icon: Zap,      color: '#00E0FF', label: 'AI-Generated Workouts',   sub: 'Personalized protocols in seconds' },
-    { icon: Apple,    color: '#39FF14', label: 'Smart Nutrition Plans',    sub: 'Macro-precise meal guides' },
-    { icon: Activity, color: '#8A2BE2', label: 'Real-Time Progress',       sub: 'Charts, streaks & weekly logs' },
+    { icon: Zap,      color: '#C6FF2E', label: 'AI-Generated Workouts',   sub: 'Personalized protocols in seconds' },
+    { icon: Apple,    color: '#C6FF2E', label: 'Smart Nutrition Plans',    sub: 'Macro-precise meal guides' },
+    { icon: Activity, color: '#F2EFE6', label: 'Real-Time Progress',       sub: 'Charts, streaks & weekly logs' },
   ];
 
   return (
@@ -19,9 +19,9 @@ const BrandPanel = ({ isLogin }) => {
 
       {/* Decorative blobs */}
       <div className="absolute top-[-100px] left-[-80px] w-[400px] h-[400px] rounded-full opacity-20"
-        style={{ background: 'radial-gradient(circle, #8A2BE2 0%, transparent 70%)', filter: 'blur(80px)' }} />
+        style={{ background: 'radial-gradient(circle, #F2EFE6 0%, transparent 70%)', filter: 'blur(80px)' }} />
       <div className="absolute bottom-[-60px] right-[-60px] w-[300px] h-[300px] rounded-full opacity-15"
-        style={{ background: 'radial-gradient(circle, #00E0FF 0%, transparent 70%)', filter: 'blur(80px)' }} />
+        style={{ background: 'radial-gradient(circle, #C6FF2E 0%, transparent 70%)', filter: 'blur(80px)' }} />
 
       {/* Grid overlay */}
       <div className="absolute inset-0 opacity-[0.04]"
@@ -33,11 +33,11 @@ const BrandPanel = ({ isLogin }) => {
       {/* Logo */}
       <div className="relative z-10 flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center"
-          style={{ background: 'linear-gradient(135deg, rgba(0,224,255,0.2), rgba(138,43,226,0.2))', border: '1px solid rgba(0,224,255,0.3)' }}>
-          <Zap className="w-4.5 h-4.5 text-[#00E0FF]" />
+          style={{ background: 'linear-gradient(135deg, rgba(198,255,46,0.2), rgba(242,239,230,0.2))', border: '1px solid rgba(198,255,46,0.3)' }}>
+          <Zap className="w-4.5 h-4.5 text-[#C6FF2E]" />
         </div>
         <span className="text-white font-black font-heading text-xl">
-          FitWala <span className="text-[#00E0FF]">AI</span>
+          FitWala <span className="text-[#C6FF2E]">AI</span>
         </span>
       </div>
 
@@ -49,19 +49,19 @@ const BrandPanel = ({ isLogin }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="text-[11px] uppercase tracking-[0.3em] font-bold text-[#00E0FF]/70 mb-4">
+          <p className="text-[11px] uppercase tracking-[0.3em] font-bold text-[#C6FF2E]/70 mb-4">
             {isLogin ? 'Welcome back, athlete' : 'Begin your journey'}
           </p>
           <h2 className="text-4xl xl:text-5xl font-black font-heading tracking-tight leading-[1.05] text-white mb-6">
             {isLogin ? (
               <>Your training<br />
-                <span className="text-transparent" style={{ backgroundClip: 'text', WebkitBackgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #00E0FF, #8A2BE2)' }}>
+                <span className="text-transparent" style={{ backgroundClip: 'text', WebkitBackgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #C6FF2E, #F2EFE6)' }}>
                   awaits you.
                 </span>
               </>
             ) : (
               <>Transform with<br />
-                <span className="text-transparent" style={{ backgroundClip: 'text', WebkitBackgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #00E0FF, #39FF14)' }}>
+                <span className="text-transparent" style={{ backgroundClip: 'text', WebkitBackgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #C6FF2E, #C6FF2E)' }}>
                   AI precision.
                 </span>
               </>
@@ -99,18 +99,18 @@ const BrandPanel = ({ isLogin }) => {
             <p className="text-white font-black text-lg font-heading">Weekly Protocol</p>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#39FF14] animate-pulse" />
-            <span className="text-[11px] text-[#39FF14] font-bold">Live</span>
+            <span className="w-2 h-2 rounded-full bg-[#C6FF2E] animate-pulse" />
+            <span className="text-[11px] text-[#C6FF2E] font-bold">Live</span>
           </div>
         </div>
         <div className="flex gap-1.5 items-end h-10">
           {[40, 65, 50, 80, 70, 90, 60].map((h, i) => (
             <div key={i} className="flex-1 rounded-sm transition-all duration-500"
-              style={{ height: `${h}%`, background: i === 5 ? '#00E0FF' : 'rgba(255,255,255,0.12)' }} />
+              style={{ height: `${h}%`, background: i === 5 ? '#C6FF2E' : 'rgba(255,255,255,0.12)' }} />
           ))}
         </div>
         <div className="mt-3 flex gap-3">
-          {[{label:'Streak', val:'14 Days', color:'#39FF14'}, {label:'Protein', val:'182g', color:'#00E0FF'}, {label:'Kcal', val:'2,840', color:'#8A2BE2'}].map(s => (
+          {[{label:'Streak', val:'14 Days', color:'#C6FF2E'}, {label:'Protein', val:'182g', color:'#C6FF2E'}, {label:'Kcal', val:'2,840', color:'#F2EFE6'}].map(s => (
             <div key={s.label} className="flex-1 rounded-xl px-2 py-1.5 text-center" style={{ background: 'rgba(255,255,255,0.04)' }}>
               <p className="text-[10px] text-gray-500 uppercase tracking-widest">{s.label}</p>
               <p className="text-sm font-black font-heading" style={{ color: s.color }}>{s.val}</p>
@@ -162,10 +162,10 @@ export const Auth = () => {
 
   const iCls = 'w-full rounded-xl px-4 py-3.5 text-white text-sm outline-none transition-all duration-200 placeholder-[#52525b]';
   const iStyle = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' };
-  const iFocus = 'focus:border-[#00E0FF]/40 focus:ring-2 focus:ring-[#00E0FF]/08';
+  const iFocus = 'focus:border-[#C6FF2E]/40 focus:ring-2 focus:ring-[#C6FF2E]/08';
 
   return (
-    <div className="min-h-screen flex bg-black">
+    <div className="fw-auth-page min-h-screen flex bg-black">
       {/* ── Left brand panel ── */}
       <div className="lg:w-[48%] xl:w-[44%] flex-shrink-0">
         <BrandPanel isLogin={isLogin} />
@@ -177,7 +177,7 @@ export const Auth = () => {
 
         {/* Subtle glow behind form */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(0,224,255,0.05) 0%, transparent 70%)', filter: 'blur(60px)' }} />
+          style={{ background: 'radial-gradient(circle, rgba(198,255,46,0.05) 0%, transparent 70%)', filter: 'blur(60px)' }} />
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -215,8 +215,8 @@ export const Auth = () => {
             >
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ background: 'rgba(0,224,255,0.1)', border: '1px solid rgba(0,224,255,0.2)' }}>
-                  <Dumbbell className="w-5 h-5 text-[#00E0FF]" />
+                  style={{ background: 'rgba(198,255,46,0.1)', border: '1px solid rgba(198,255,46,0.2)' }}>
+                  <Dumbbell className="w-5 h-5 text-[#C6FF2E]" />
                 </div>
                 <h1 className="text-2xl font-black font-heading text-white">
                   {isLogin ? 'Welcome back' : 'Get started free'}
@@ -309,7 +309,7 @@ export const Auth = () => {
               type="submit" disabled={loading}
               whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}
               className="relative mt-2 w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2.5 transition-all overflow-hidden disabled:opacity-60"
-              style={{ background: 'linear-gradient(135deg, #00E0FF, #8A2BE2)', color: '#000' }}
+              style={{ background: 'linear-gradient(135deg, #C6FF2E, #F2EFE6)', color: '#000' }}
             >
               {loading ? (
                 <><span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
@@ -332,7 +332,7 @@ export const Auth = () => {
             {isLogin ? "Don't have an account? " : 'Already have an account? '}
             <button type="button"
               onClick={() => { setIsLogin(!isLogin); setError(null); }}
-              className="text-[#00E0FF] font-semibold hover:text-white transition-colors">
+              className="text-[#C6FF2E] font-semibold hover:text-white transition-colors">
               {isLogin ? 'Sign up free' : 'Sign in'}
             </button>
           </p>

@@ -19,7 +19,7 @@ const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // ─── Stat Card (with mini sparkline + trend) ─────────────────────────────────
 const MOCK_SPARK = [3,5,4,7,6,8,7];
-const StatCard = ({ title, value, sub, icon, color = '#00E0FF', trend, sparkData }) => (
+const StatCard = ({ title, value, sub, icon, color = '#C6FF2E', trend, sparkData }) => (
   <motion.div
     variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } } }}
     whileHover={{ scale: 1.02, y: -2 }}
@@ -137,7 +137,7 @@ const ProfileEditor = ({ user, onSave }) => {
     }
   };
 
-  const iCls = 'w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#00E0FF]/50 transition-all text-sm placeholder-gray-600';
+  const iCls = 'w-full bg-black/60 border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#C6FF2E]/50 transition-all text-sm placeholder-gray-600';
   const sCls = iCls + ' appearance-none';
 
   const FIELDS = [
@@ -155,8 +155,8 @@ const ProfileEditor = ({ user, onSave }) => {
       <Card className="glass-card p-5 mb-8 border-white/5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,224,255,0.08)', border: '1px solid rgba(0,224,255,0.15)' }}>
-              <User className="w-5 h-5 text-[#00E0FF]" />
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(198,255,46,0.08)', border: '1px solid rgba(198,255,46,0.15)' }}>
+              <User className="w-5 h-5 text-[#C6FF2E]" />
             </div>
             <div>
               <p className="text-white font-bold text-sm">Fitness Profile</p>
@@ -167,9 +167,9 @@ const ProfileEditor = ({ user, onSave }) => {
           </div>
           <button
             onClick={() => setOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white border border-white/10 hover:border-[#00E0FF]/40 hover:bg-[#00E0FF]/5 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white border border-white/10 hover:border-[#C6FF2E]/40 hover:bg-[#C6FF2E]/5 transition-all"
           >
-            <Edit3 className="w-4 h-4 text-[#00E0FF]" />
+            <Edit3 className="w-4 h-4 text-[#C6FF2E]" />
             Update Profile
           </button>
         </div>
@@ -214,8 +214,8 @@ const ProfileEditor = ({ user, onSave }) => {
               {/* Modal header */}
               <div className="flex items-center justify-between p-6 border-b border-white/8">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,224,255,0.1)', border: '1px solid rgba(0,224,255,0.2)' }}>
-                    <TrendingUp className="w-4 h-4 text-[#00E0FF]" />
+                  <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'rgba(198,255,46,0.1)', border: '1px solid rgba(198,255,46,0.2)' }}>
+                    <TrendingUp className="w-4 h-4 text-[#C6FF2E]" />
                   </div>
                   <div>
                     <p className="text-white font-bold text-sm">Update Fitness Profile</p>
@@ -282,10 +282,10 @@ const ProfileEditor = ({ user, onSave }) => {
                   disabled={saving || saved}
                   className={`w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${
                     saved
-                      ? 'bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/30'
-                      : 'text-black hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,224,255,0.3)]'
+                      ? 'bg-[#C6FF2E]/20 text-[#C6FF2E] border border-[#C6FF2E]/30'
+                      : 'text-black hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(198,255,46,0.3)]'
                   }`}
-                  style={!saved ? { background: 'linear-gradient(135deg, #00E0FF, #39FF14)' } : {}}
+                  style={!saved ? { background: 'linear-gradient(135deg, #C6FF2E, #C6FF2E)' } : {}}
                 >
                   {saved
                     ? <><Check className="w-4 h-4" /> Profile Updated!</>
@@ -318,10 +318,10 @@ const WeeklyTracker = ({ tracker, onToggle }) => {
         </h3>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="w-3 h-3 rounded-sm" style={{ background: 'rgba(0,224,255,0.5)' }} /> Workout
+            <span className="w-3 h-3 rounded-sm" style={{ background: 'rgba(198,255,46,0.5)' }} /> Workout
           </div>
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="w-3 h-3 rounded-sm" style={{ background: 'rgba(57,255,20,0.5)' }} /> Diet
+            <span className="w-3 h-3 rounded-sm" style={{ background: 'rgba(198,255,46,0.5)' }} /> Diet
           </div>
           <span className="text-xs font-bold px-3 py-1.5 rounded-full badge badge-cyan">
             {consistency}% Consistent
@@ -340,7 +340,7 @@ const WeeklyTracker = ({ tracker, onToggle }) => {
                 onClick={() => onToggle(d.day, 'workoutDone', !d.workoutDone)}
                 className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 border"
                 style={d.workoutDone
-                  ? { background: 'rgba(0,224,255,0.2)', borderColor: 'rgba(0,224,255,0.4)', boxShadow: '0 0 12px rgba(0,224,255,0.15)' }
+                  ? { background: 'rgba(198,255,46,0.2)', borderColor: 'rgba(198,255,46,0.4)', boxShadow: '0 0 12px rgba(198,255,46,0.15)' }
                   : { background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.08)' }}
                 title={`Workout ${d.workoutDone ? 'done' : 'pending'}`}
               >
@@ -353,7 +353,7 @@ const WeeklyTracker = ({ tracker, onToggle }) => {
                 onClick={() => onToggle(d.day, 'dietFollowed', !d.dietFollowed)}
                 className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 border"
                 style={d.dietFollowed
-                  ? { background: 'rgba(57,255,20,0.15)', borderColor: 'rgba(57,255,20,0.35)', boxShadow: '0 0 12px rgba(57,255,20,0.10)' }
+                  ? { background: 'rgba(198,255,46,0.15)', borderColor: 'rgba(198,255,46,0.35)', boxShadow: '0 0 12px rgba(198,255,46,0.10)' }
                   : { background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.08)' }}
                 title={`Diet ${d.dietFollowed ? 'followed' : 'pending'}`}
               >
@@ -375,7 +375,7 @@ const WeeklyTracker = ({ tracker, onToggle }) => {
         <div className="w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
           <motion.div
             className="h-full rounded-full"
-            style={{ background: 'linear-gradient(90deg, #00E0FF, #8A2BE2, #39FF14)' }}
+            style={{ background: 'linear-gradient(90deg, #C6FF2E, #F2EFE6, #C6FF2E)' }}
             initial={{ width: 0 }}
             animate={{ width: `${consistency}%` }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
@@ -493,11 +493,11 @@ export const Dashboard = () => {
     datasets: [{
       label: 'Weight (kg)',
       data: weightChartDataValues,
-      borderColor: '#00E0FF',
-      backgroundColor: 'rgba(0, 224, 255, 0.1)',
+      borderColor: '#C6FF2E',
+      backgroundColor: 'rgba(198, 255, 46, 0.1)',
       borderWidth: 3,
       fill: true,
-      pointBackgroundColor: '#00E0FF',
+      pointBackgroundColor: '#C6FF2E',
       pointBorderColor: '#fff',
       pointHoverRadius: 6,
       tension: 0.4
@@ -520,7 +520,7 @@ export const Dashboard = () => {
 
         {/* Background glow */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full pointer-events-none opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(0,224,255,0.06) 0%, transparent 70%)', filter: 'blur(80px)' }} />
+          style={{ background: 'radial-gradient(circle, rgba(198,255,46,0.06) 0%, transparent 70%)', filter: 'blur(80px)' }} />
 
         {/* ── Premium header ── */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8 pt-4">
@@ -533,10 +533,10 @@ export const Dashboard = () => {
               <h1 className="text-4xl md:text-5xl font-black font-heading tracking-tight leading-tight">
                 {user?.name
                   ? <><span className="text-white">{user.name.split(' ')[0]}'s</span>{' '}
-                      <span className="text-transparent" style={{ backgroundClip:'text', WebkitBackgroundClip:'text', backgroundImage:'linear-gradient(135deg, #00E0FF, #8A2BE2)' }}>Overview</span>
+                      <span className="text-transparent" style={{ backgroundClip:'text', WebkitBackgroundClip:'text', backgroundImage:'linear-gradient(135deg, #C6FF2E, #F2EFE6)' }}>Overview</span>
                     </>
                   : <><span className="text-white">Command</span>{' '}
-                      <span className="text-transparent" style={{ backgroundClip:'text', WebkitBackgroundClip:'text', backgroundImage:'linear-gradient(135deg, #00E0FF, #8A2BE2)' }}>Center</span>
+                      <span className="text-transparent" style={{ backgroundClip:'text', WebkitBackgroundClip:'text', backgroundImage:'linear-gradient(135deg, #C6FF2E, #F2EFE6)' }}>Center</span>
                     </>
                 }
               </h1>
@@ -562,9 +562,9 @@ export const Dashboard = () => {
           className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8"
         >
           {[
-            { to: '/workouts', icon: Dumbbell, label: 'Generate',   sub: 'Workout',   color: '#00E0FF' },
-            { to: '/diet',     icon: Salad,    label: 'Generate',   sub: 'Diet Plan', color: '#39FF14' },
-            { to: '/chat',     icon: TrendingUp, label: 'Ask',      sub: 'AI Coach',  color: '#8A2BE2' },
+            { to: '/workouts', icon: Dumbbell, label: 'Generate',   sub: 'Workout',   color: '#C6FF2E' },
+            { to: '/diet',     icon: Salad,    label: 'Generate',   sub: 'Diet Plan', color: '#C6FF2E' },
+            { to: '/chat',     icon: TrendingUp, label: 'Ask',      sub: 'AI Coach',  color: '#F2EFE6' },
             { to: '#profile',  icon: User,     label: 'Update',     sub: 'Profile',   color: '#F97316', action: true },
           ].map(({ to, icon: Icon, label, sub, color }) => (
             <Link key={sub} to={to}
@@ -610,8 +610,8 @@ export const Dashboard = () => {
           <StatCard
             title="Current Weight" value={`${currentWeight} kg`}
             sub={targetWeight !== '—' ? `Target: ${targetWeight} kg` : 'Set a target'}
-            icon={<Target className="w-5 h-5" style={{ color: '#00E0FF' }} />}
-            color="#00E0FF" trend="flat"
+            icon={<Target className="w-5 h-5" style={{ color: '#C6FF2E' }} />}
+            color="#C6FF2E" trend="flat"
             sparkData={weightChartDataValues.slice(-7).map(Number)}
           />
           <StatCard
@@ -624,15 +624,15 @@ export const Dashboard = () => {
           <StatCard
             title="Weekly Goal" value={`${workoutConsistency}%`}
             sub="Completion rate"
-            icon={<Activity className="w-5 h-5" style={{ color: '#39FF14' }} />}
-            color="#39FF14" trend={workoutConsistency >= 70 ? 'up' : 'down'}
+            icon={<Activity className="w-5 h-5" style={{ color: '#C6FF2E' }} />}
+            color="#C6FF2E" trend={workoutConsistency >= 70 ? 'up' : 'down'}
             sparkData={[40,55,50,65,60,70,workoutConsistency]}
           />
           <StatCard
             title="Calorie Intake" value={latestDietCals > 0 ? `${currentIntake}` : '—'}
             sub={latestDietCals > 0 ? `Target: ${calorieTarget} kcal` : `Target: ${calorieTarget} kcal`}
-            icon={<Salad className="w-5 h-5" style={{ color: '#39FF14' }} />}
-            color="#8A2BE2" trend={latestDietCals > 0 ? 'up' : 'flat'}
+            icon={<Salad className="w-5 h-5" style={{ color: '#C6FF2E' }} />}
+            color="#F2EFE6" trend={latestDietCals > 0 ? 'up' : 'flat'}
             sparkData={[1800,2100,1900,2200,2000,2400,latestDietCals || calorieTarget]}
           />
         </motion.div>
@@ -667,7 +667,7 @@ export const Dashboard = () => {
             <Card className="glass-card p-6 h-[380px] flex flex-col border-white/[0.05]">
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2.5 uppercase tracking-widest">
-                  <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0,224,255,0.08)' }}>
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(198,255,46,0.08)' }}>
                     <Target className="w-3.5 h-3.5 text-neonCyan" />
                   </div>
                   Weight Progress
@@ -690,7 +690,7 @@ export const Dashboard = () => {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }}>
             <Card className="glass-card p-6 h-[380px] flex flex-col border-white/[0.05]">
               <h3 className="text-sm font-bold text-white flex items-center gap-2.5 uppercase tracking-widest mb-5">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0,224,255,0.08)' }}>
+                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(198,255,46,0.08)' }}>
                   <Dumbbell className="w-3.5 h-3.5 text-neonCyan" />
                 </div>
                 Workout Snapshot
@@ -699,7 +699,7 @@ export const Dashboard = () => {
                 <p className="text-5xl font-black text-white font-heading mb-1">{totalSavedWorkouts}</p>
                 <p className="text-[11px] text-gray-600 uppercase tracking-widest mb-6">Saved workouts</p>
                 {latestWorkout ? (
-                  <div className="rounded-2xl p-4 text-left mb-4" style={{ background: 'rgba(0,224,255,0.05)', border: '1px solid rgba(0,224,255,0.12)' }}>
+                  <div className="rounded-2xl p-4 text-left mb-4" style={{ background: 'rgba(198,255,46,0.05)', border: '1px solid rgba(198,255,46,0.12)' }}>
                     <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Latest Session</p>
                     <p className="text-white text-sm font-semibold">
                       {latestWorkout.exercises?.length || 0} exercises ·{' '}
@@ -711,8 +711,8 @@ export const Dashboard = () => {
                   <p className="text-gray-600 text-sm mb-6">Save a plan from Workouts to see it here.</p>
                 )}
                 <Link to="/workouts"
-                  className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl text-xs font-bold uppercase tracking-widest text-black transition-all hover:shadow-[0_0_20px_rgba(0,224,255,0.2)]"
-                  style={{ background: 'linear-gradient(135deg, #00E0FF, #8A2BE2)' }}
+                  className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl text-xs font-bold uppercase tracking-widest text-black transition-all hover:shadow-[0_0_20px_rgba(198,255,46,0.2)]"
+                  style={{ background: 'linear-gradient(135deg, #C6FF2E, #F2EFE6)' }}
                 >
                   Open Workouts <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -724,7 +724,7 @@ export const Dashboard = () => {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.45 }}>
             <Card className="glass-card p-6 h-[380px] flex flex-col border-white/[0.05]">
               <h3 className="text-sm font-bold text-white flex items-center gap-2.5 uppercase tracking-widest mb-5">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(138,43,226,0.1)' }}>
+                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(242,239,230,0.1)' }}>
                   <Activity className="w-3.5 h-3.5 text-neonPurple" />
                 </div>
                 Overall Progress
@@ -739,8 +739,8 @@ export const Dashboard = () => {
                   <p className="text-[10px] text-gray-500 uppercase tracking-widest mt-2">Total Kcal Burned</p>
                 </div>
                 <div className="rounded-2xl p-4 flex flex-col justify-center items-center text-center transition-all hover:scale-105 duration-300"
-                  style={{ background: 'rgba(0,224,255,0.05)', border: '1px solid rgba(0,224,255,0.12)' }}>
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ background: 'rgba(0,224,255,0.10)' }}>
+                  style={{ background: 'rgba(198,255,46,0.05)', border: '1px solid rgba(198,255,46,0.12)' }}>
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ background: 'rgba(198,255,46,0.10)' }}>
                     <Check className="w-5 h-5 text-neonCyan" />
                   </div>
                   <p className="text-3xl font-black text-white font-heading">{progressLogs.reduce((acc, curr) => acc + (curr.workoutsCompleted || 0), 0)}</p>
@@ -756,7 +756,7 @@ export const Dashboard = () => {
           <Card className="glass-card p-6 border-white/[0.05]">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <h3 className="text-sm font-bold text-white flex items-center gap-2.5 uppercase tracking-widest">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0,224,255,0.08)' }}>
+                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(198,255,46,0.08)' }}>
                   <Dumbbell className="w-3.5 h-3.5 text-neonCyan" />
                 </div>
                 Saved Workouts
@@ -770,7 +770,7 @@ export const Dashboard = () => {
                 <div className="md:col-span-2 xl:col-span-3 text-center py-12 rounded-2xl" style={{ border: '1px dashed rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.015)' }}>
                   <Dumbbell className="w-8 h-8 text-gray-700 mx-auto mb-3" />
                   <p className="text-gray-600 text-sm mb-4">No saved workouts yet.</p>
-                  <Link to="/workouts" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm text-black transition-all" style={{ background: 'linear-gradient(135deg, #00E0FF, #8A2BE2)' }}>
+                  <Link to="/workouts" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm text-black transition-all" style={{ background: 'linear-gradient(135deg, #C6FF2E, #F2EFE6)' }}>
                     <Dumbbell className="w-4 h-4" /> Generate a Workout
                   </Link>
                 </div>
@@ -783,12 +783,12 @@ export const Dashboard = () => {
                     <div key={w._id || i}
                       className="rounded-2xl px-4 py-4 transition-all duration-300 group"
                       style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}
-                      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(0,224,255,0.2)'; e.currentTarget.style.background = 'rgba(0,224,255,0.04)'; }}
+                      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(198,255,46,0.2)'; e.currentTarget.style.background = 'rgba(198,255,46,0.04)'; }}
                       onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; e.currentTarget.style.background = 'rgba(255,255,255,0.03)'; }}
                     >
                       <div className="flex items-center justify-between mb-2">
                         <p className="text-white text-sm font-semibold">{n} exercises</p>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full capitalize" style={{ background: 'rgba(0,224,255,0.1)', color: '#00E0FF', border: '1px solid rgba(0,224,255,0.2)' }}>{w.difficulty || 'beginner'}</span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full capitalize" style={{ background: 'rgba(198,255,46,0.1)', color: '#C6FF2E', border: '1px solid rgba(198,255,46,0.2)' }}>{w.difficulty || 'beginner'}</span>
                       </div>
                       <p className="text-gray-600 text-xs line-clamp-2">{preview}</p>
                       <p className="text-gray-700 text-[11px] mt-2">{new Date(w.date).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}{w.completed && <span className="ml-2 text-neonGreen">· Done ✓</span>}</p>
@@ -805,7 +805,7 @@ export const Dashboard = () => {
           <Card className="glass-card p-6 border-white/[0.05]">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <h3 className="text-sm font-bold text-white flex items-center gap-2.5 uppercase tracking-widest">
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(57,255,20,0.08)' }}>
+                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'rgba(198,255,46,0.08)' }}>
                   <Salad className="w-3.5 h-3.5 text-neonGreen" />
                 </div>
                 Saved Diet Plans
@@ -819,7 +819,7 @@ export const Dashboard = () => {
                 <div className="md:col-span-2 xl:col-span-3 text-center py-12 rounded-2xl" style={{ border: '1px dashed rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.015)' }}>
                   <Salad className="w-8 h-8 text-gray-700 mx-auto mb-3" />
                   <p className="text-gray-600 text-sm mb-4">No saved nutrition plans yet.</p>
-                  <Link to="/diet" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm text-black transition-all" style={{ background: 'linear-gradient(135deg, #39FF14, #00E0FF)' }}>
+                  <Link to="/diet" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm text-black transition-all" style={{ background: 'linear-gradient(135deg, #C6FF2E, #C6FF2E)' }}>
                     <Salad className="w-4 h-4" /> Generate a Plan
                   </Link>
                 </div>
@@ -834,12 +834,12 @@ export const Dashboard = () => {
                     <div key={d._id || i}
                       className="rounded-2xl px-4 py-4 transition-all duration-300"
                       style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}
-                      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(57,255,20,0.2)'; e.currentTarget.style.background = 'rgba(57,255,20,0.04)'; }}
+                      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(198,255,46,0.2)'; e.currentTarget.style.background = 'rgba(198,255,46,0.04)'; }}
                       onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; e.currentTarget.style.background = 'rgba(255,255,255,0.03)'; }}
                     >
                       <div className="flex items-center justify-between mb-2">
                         <p className="text-white text-sm font-semibold capitalize line-clamp-1">{title}</p>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full capitalize" style={{ background: 'rgba(57,255,20,0.1)', color: '#39FF14', border: '1px solid rgba(57,255,20,0.2)' }}>{d.goal || '—'}</span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full capitalize" style={{ background: 'rgba(198,255,46,0.1)', color: '#C6FF2E', border: '1px solid rgba(198,255,46,0.2)' }}>{d.goal || '—'}</span>
                       </div>
                       <p className="text-gray-700 text-[11px] mb-3">{new Date(d.date).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</p>
                       <div className="flex flex-wrap gap-1.5 text-[11px]">

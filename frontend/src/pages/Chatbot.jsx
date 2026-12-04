@@ -88,7 +88,7 @@ const NAV_LINKS = [
 const GeminiIcon = ({ size = 24 }) => (
   <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
     <defs>
-      <linearGradient id="gi" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#00E0FF" /><stop offset="50%" stopColor="#8A2BE2" /><stop offset="100%" stopColor="#39FF14" /></linearGradient>
+      <linearGradient id="gi" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#C6FF2E" /><stop offset="50%" stopColor="#F2EFE6" /><stop offset="100%" stopColor="#C6FF2E" /></linearGradient>
     </defs>
     <path d="M14 2C14 2 16 8 20 12C24 16 28 14 28 14C28 14 22 16 20 20C18 24 14 28 14 28C14 28 12 22 8 18C4 14 0 14 0 14C0 14 6 12 8 8C10 4 14 2 14 2Z" fill="url(#gi)" />
   </svg>
@@ -101,7 +101,7 @@ function formatText(text) {
     if (line.trim().startsWith('* ') || line.trim().startsWith('- ')) {
       return (
         <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '3.5px 0' }}>
-          <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#00E0FF', marginTop: 10, flexShrink: 0, display: 'block' }} />
+          <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#C6FF2E', marginTop: 10, flexShrink: 0, display: 'block' }} />
           <span style={{ color: '#d1d5db' }} dangerouslySetInnerHTML={{ __html: html.replace(/^[*-]\s/, '') }} />
         </div>
       );
@@ -135,7 +135,7 @@ const MessageBubble = ({ msg, onSuggestionClick }) => {
                 onClick={() => { navigator.clipboard.writeText(msg.text); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
                 style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', color: '#6b7280', fontSize: 11, cursor: 'pointer', marginTop: 12 }}
               >
-                {copied ? <Check style={{ width: 12, height: 12, color: '#39FF14' }} /> : <Copy style={{ width: 12, height: 12 }} />}
+                {copied ? <Check style={{ width: 12, height: 12, color: '#C6FF2E' }} /> : <Copy style={{ width: 12, height: 12 }} />}
                 {copied ? 'Copied' : 'Copy Text'}
               </button>
               {followUps.length > 0 && (
@@ -222,7 +222,7 @@ export const Chatbot = () => {
       <div className="chat-layout">
         <div className="chat-sidebar hidden lg:flex">
           <div style={{ padding: '24px 20px 16px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}><Zap style={{ width: 22, height: 22, color: '#00E0FF' }} /><span style={{ color: 'white', fontWeight: 800, fontSize: 18, fontFamily: "'Space Grotesk', sans-serif" }}>FitWala AI</span></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}><Zap style={{ width: 22, height: 22, color: '#C6FF2E' }} /><span style={{ color: 'white', fontWeight: 800, fontSize: 18, fontFamily: "'Space Grotesk', sans-serif" }}>FitWala AI</span></div>
           </div>
           <div className="custom-scroll" style={{ flex: 1, overflowY: 'auto', padding: '0 12px' }}>
             {FAQ_PANEL.map((item, idx) => (
@@ -231,7 +231,7 @@ export const Chatbot = () => {
           </div>
           <div style={{ padding: 20, borderTop: '1px solid rgba(255,255,255,0.05)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.03)' }}>
-              <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#39FF14', boxShadow: '0 0 10px #39FF14' }} />
+              <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#C6FF2E', boxShadow: '0 0 10px #C6FF2E' }} />
               <div><p style={{ color: 'white', fontSize: 12, fontWeight: 700 }}>{user?.name?.split(' ')[0] || 'Athlete'}</p></div>
             </div>
           </div>
@@ -256,7 +256,7 @@ export const Chatbot = () => {
           <div className="chat-input-container">
             <div style={{ maxWidth: 760, margin: '0 auto', position: 'relative' }}>
               <textarea value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }} placeholder="Ask..." className="chat-textarea" rows={1} />
-              <button onClick={() => sendMessage()} style={{ position: 'absolute', right: 10, bottom: 10, width: 33, height: 33, borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #00E0FF, #8A2BE2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Send className="w-3.5 h-3.5 text-black" /></button>
+              <button onClick={() => sendMessage()} style={{ position: 'absolute', right: 10, bottom: 10, width: 33, height: 33, borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #C6FF2E, #F2EFE6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Send className="w-3.5 h-3.5 text-black" /></button>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { HfInference } from '@huggingface/inference';
 
 // ───────────────────────────────────────────────────────────────────────────────
 // Master Fitness Protocols (Fallback Data)
@@ -48,7 +49,29 @@ export const chatWithAssistant = async (req, res) => {
   try {
     const { message } = req.body;
     
-    // Check for Gemini Key
+    // Check for Hugging Face Key first
+    const hfKey = process.env.HF_API_KEY;
+    if (hfKey && hfKey !== 'YOUR_HF_API_KEY') {
+      try {
+        const hf = new HfInference(hfKey);
+        const response = await hf.chatCompletion({
+          model: "Qwen/Qwen2.5-72B-Instruct",
+          messages: [
+            { role: "system", content: "You are 'Fitness Wala AI', a professional fitness coach. Provide a concise, expert, science-based answer in Markdown." },
+            { role: "user", content: message }
+          ],
+          max_tokens: 500
+        });
+
+        if (response.choices && response.choices.length > 0) {
+          return res.json({ reply: response.choices[0].message.content.trim() });
+        }
+      } catch (hfError) {
+        console.error("HF SDK Error:", hfError.message);
+      }
+    }
+
+    // Check for Gemini Key fallback
     const geminiKey = process.env.GEMINI_API_KEY;
     const isMocked = !geminiKey || geminiKey === 'mocked_key_for_now' || geminiKey === 'YOUR_GEMINI_API_KEY';
 
@@ -67,6 +90,7 @@ export const chatWithAssistant = async (req, res) => {
     res.json({ reply: result.response.text() });
 
   } catch (error) {
+    console.error("AI Chat Error:", error);
     res.json({ reply: getProtocol(req.body.message) });
   }
 };

@@ -246,7 +246,7 @@ export const Planner = () => {
                 whileTap={{ scale: 0.98 }}
                 className={`flex items-center gap-2.5 px-7 py-3 rounded-xl text-sm font-bold uppercase tracking-widest font-heading transition-all ${
                   activeTab === tab.id
-                    ? 'bg-neonCyan/15 text-neonCyan border border-neonCyan/30 shadow-[0_0_20px_rgba(0,224,255,0.1)]'
+                    ? 'bg-neonCyan/15 text-neonCyan border border-neonCyan/30 shadow-[0_0_20px_rgba(198,255,46,0.1)]'
                     : 'text-gray-500 hover:text-gray-300'
                 }`}
               >
@@ -469,7 +469,7 @@ export const Planner = () => {
                     disabled={isGenerating}
                     whileHover={!isGenerating ? { scale: 1.02, y: -2 } : {}}
                     whileTap={!isGenerating ? { scale: 0.98 } : {}}
-                    className="w-full py-4 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm transition-all disabled:opacity-60 bg-gradient-to-r from-neonCyan to-neonGreen hover:shadow-[0_0_30px_rgba(0,224,255,0.3)]"
+                    className="w-full py-4 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm transition-all disabled:opacity-60 bg-gradient-to-r from-neonCyan to-neonGreen hover:shadow-[0_0_30px_rgba(198,255,46,0.3)]"
                   >
                     {isGenerating ? 'Synthesizing…' : '⚡ Generate Protocol'}
                   </motion.button>
@@ -549,7 +549,7 @@ export const Planner = () => {
                       >
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="w-2 h-2 rounded-full bg-neonCyan shadow-[0_0_8px_rgba(0,224,255,0.8)] animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-neonCyan shadow-[0_0_8px_rgba(198,255,46,0.8)] animate-pulse" />
                             <h2 className="text-neonCyan text-xs font-black uppercase tracking-widest font-heading">AI Protocol Active</h2>
                           </div>
                           <p className="text-white font-bold text-lg capitalize font-heading">{generatedPlan.goal} · {generatedPlan.level}</p>
@@ -664,7 +664,7 @@ export const Planner = () => {
                       <motion.div
                         animate={{ scale: [1, 1.06, 1] }}
                         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                        className="w-20 h-20 rounded-full bg-neonCyan/8 border border-neonCyan/20 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(0,224,255,0.05)]"
+                        className="w-20 h-20 rounded-full bg-neonCyan/8 border border-neonCyan/20 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(198,255,46,0.05)]"
                       >
                         <Zap className="w-10 h-10 text-neonCyan opacity-80" />
                       </motion.div>
@@ -674,7 +674,7 @@ export const Planner = () => {
                       </p>
                       <button
                         onClick={handleGenerate}
-                        className="mt-8 flex items-center gap-2 px-8 py-3 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm bg-gradient-to-r from-neonCyan to-neonGreen hover:shadow-[0_0_20px_rgba(0,224,255,0.3)] transition-all"
+                        className="mt-8 flex items-center gap-2 px-8 py-3 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm bg-gradient-to-r from-neonCyan to-neonGreen hover:shadow-[0_0_20px_rgba(198,255,46,0.3)] transition-all"
                       >
                         <Zap className="w-4 h-4" /> Generate Now
                         <ChevronRight className="w-4 h-4" />

@@ -7,21 +7,21 @@ const steps = [
     title: 'Set Your Profile',
     desc: 'Input your age, weight, height, fitness goal, and experience level. One-time setup that powers everything.',
     icon: Brain,
-    color: '#00E0FF',
+    color: '#C6FF2E',
   },
   {
     num: '02',
     title: 'Generate Protocols',
     desc: 'Our engine builds hyper-personalized workout and nutrition plans optimized for your biological profile.',
     icon: Dumbbell,
-    color: '#8A2BE2',
+    color: '#F2EFE6',
   },
   {
     num: '03',
     title: 'Track & Evolve',
     desc: 'Log your weekly activity, monitor weight progression, and refine with your AI coach — all in real time.',
     icon: Apple,
-    color: '#39FF14',
+    color: '#C6FF2E',
   },
 ];
 
@@ -31,7 +31,7 @@ export const HowItWorksSection = () => {
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] rounded-full opacity-[0.06]"
-          style={{ background: 'radial-gradient(ellipse, #8A2BE2 0%, transparent 70%)', filter: 'blur(80px)' }} />
+          style={{ background: 'radial-gradient(ellipse, #F2EFE6 0%, transparent 70%)', filter: 'blur(80px)' }} />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -62,7 +62,7 @@ export const HowItWorksSection = () => {
         <div className="relative">
           {/* Connector line */}
           <div className="hidden md:block absolute top-11 left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] h-px"
-            style={{ background: 'linear-gradient(90deg, #00E0FF22, #8A2BE222, #39FF1422)' }} />
+            style={{ background: 'linear-gradient(90deg, #C6FF2E22, #F2EFE622, #C6FF2E22)' }} />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-16">
             {steps.map((step, i) => {

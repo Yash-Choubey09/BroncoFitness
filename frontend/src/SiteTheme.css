@@ -1,0 +1,62 @@
+:root{--fw-bg:#080908;--fw-surface:#11120f;--fw-surface-raised:#191b16;--fw-bone:#f2efe6;--fw-lime:#c6ff2e;--fw-muted:#a5a69c;--fw-rule:rgba(242,239,230,.15);--fw-display:'Anton',Impact,'Arial Narrow',sans-serif;--fw-copy:Inter,system-ui,sans-serif;--fw-mono:'Space Mono',ui-monospace,monospace}
+.fitness-theme{background:var(--fw-bg)!important;color:var(--fw-bone);font-family:var(--fw-copy)}
+.fitness-theme .site-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(198,255,46,.035),transparent 43%)}
+.fitness-theme .site-background-grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(242,239,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,239,230,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+.fitness-theme ::selection{background:var(--fw-lime);color:var(--fw-bg)}
+.fitness-theme :focus-visible{outline:2px solid var(--fw-lime);outline-offset:3px}
+.fitness-theme .fw-app-layout{padding-top:60px;background:var(--fw-bg);color:var(--fw-bone)}
+.fitness-theme .fw-app-layout>main{width:100%}
+.fitness-theme .fw-app-layout>footer{padding:22px 24px;background:#0c0d0b;border-color:var(--fw-rule);color:var(--fw-muted);font:10px/1.7 var(--fw-mono);letter-spacing:.07em}
+.fitness-theme .fw-app-layout>footer p:first-child{font:10px/1.6 var(--fw-mono);letter-spacing:.08em;color:var(--fw-bone)}
+.fitness-theme .fw-app-layout h1,.fitness-theme .fw-app-layout h2,.fitness-theme .fw-app-layout h3,.fitness-theme .fw-auth-page h1,.fitness-theme .fw-auth-page h2{font-family:var(--fw-display);letter-spacing:-.02em}
+.fitness-theme .fw-navbar{height:60px;background:rgba(8,9,8,.94)!important;border-bottom:1px solid var(--fw-rule)!important;backdrop-filter:blur(16px)}
+.fitness-theme .fw-navbar>div{max-width:1320px}
+.fitness-theme .fw-navbar .rounded-full{border-radius:2px!important}
+.fitness-theme .fw-navbar .text-gray-400,.fitness-theme .fw-navbar .text-gray-500{color:rgba(242,239,230,.68)}
+.fitness-theme .fw-navbar [style*="linear-gradient"]{background:var(--fw-lime)!important;border-color:var(--fw-lime)!important}
+.fitness-theme .fw-navbar .absolute.inset-0+span{color:var(--fw-bg)!important}
+.fitness-theme .fw-navbar a[href="/signup"]{background:var(--fw-lime);color:var(--fw-bg);border-radius:2px}
+.fitness-theme .fw-navbar a[href="/signup"]:hover{background:var(--fw-bone);color:var(--fw-bg)}
+.fitness-theme .fw-navbar .bg-black\/85{background:rgba(8,9,8,.94)}
+.fitness-theme .fw-navbar a:hover,.fitness-theme .fw-navbar button:hover{color:var(--fw-lime)}
+.fitness-theme .fw-navbar .fixed.top-\[60px\]{background:#11120f!important;border:1px solid var(--fw-rule)!important;border-radius:2px!important}
+.fitness-theme .fw-navbar a:focus-visible,.fitness-theme .fw-navbar button:focus-visible{outline:2px solid var(--fw-lime);outline-offset:3px}
+.fitness-theme .glass-card,.fitness-theme .glass,.fitness-theme .glass-premium{background:#11120f;border:1px solid var(--fw-rule);border-radius:2px;box-shadow:none;backdrop-filter:none}
+.fitness-theme .glass-card:hover{background:#191b16;border-color:rgba(198,255,46,.45);transform:translateY(-3px);box-shadow:none}
+.fitness-theme .glass-card::before{background:var(--fw-lime)}
+.fitness-theme .rounded-3xl,.fitness-theme .rounded-2xl,.fitness-theme .rounded-xl{border-radius:2px}
+.fitness-theme .btn-primary,.fitness-theme .btn-ghost,.fitness-theme .quick-action{border-radius:2px;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.fitness-theme .btn-primary{background:var(--fw-lime);color:var(--fw-bg);box-shadow:none}
+.fitness-theme .btn-primary:hover{background:var(--fw-bone);box-shadow:none;transform:translateY(-2px)}
+.fitness-theme .btn-ghost,.fitness-theme .quick-action{background:#11120f;border-color:var(--fw-rule);color:var(--fw-bone)}
+.fitness-theme .btn-ghost:hover,.fitness-theme .quick-action:hover{background:#191b16;border-color:var(--fw-lime);color:var(--fw-lime);transform:translateY(-2px) scale(1)}
+.fitness-theme .input-field{border-radius:2px;background:#11120f;border-color:var(--fw-rule);color:var(--fw-bone)}
+.fitness-theme .input-field:focus{border-color:var(--fw-lime);box-shadow:0 0 0 2px rgba(198,255,46,.14);background:#11120f}
+.fitness-theme .badge{border-radius:2px;background:rgba(198,255,46,.08);border-color:rgba(198,255,46,.35);color:var(--fw-lime)}
+.fitness-theme .scroll-progress-bar{background:var(--fw-lime)}
+.fitness-theme .bg-black{background-color:var(--fw-bg)}
+.fitness-theme .bg-white\/\[0\.03\],.fitness-theme .bg-white\/\[0\.04\],.fitness-theme .bg-white\/5{background-color:rgba(242,239,230,.035)}
+.fitness-theme .border-white\/5,.fitness-theme .border-white\/\[0\.05\],.fitness-theme .border-white\/\[0\.06\],.fitness-theme .border-white\/\[0\.08\],.fitness-theme .border-white\/10{border-color:var(--fw-rule)}
+.fitness-theme .text-gray-300,.fitness-theme .text-gray-400{color:#c6c5bc}
+.fitness-theme .text-gray-500,.fitness-theme .text-gray-600{color:var(--fw-muted)}
+.fitness-theme .text-white{color:var(--fw-bone)}
+.fitness-theme .fw-auth-page{min-height:calc(100vh - 60px);background:var(--fw-bg);color:var(--fw-bone)}
+.fitness-theme .fw-auth-page>div:first-child>div{background:#10120f!important}
+.fitness-theme .fw-auth-page>div:nth-child(2){background:#0b0c0a!important}
+.fitness-theme .fw-auth-page input,.fitness-theme .fw-auth-page select{background:#11120f!important;border:1px solid var(--fw-rule)!important;border-radius:2px!important;color:var(--fw-bone)!important}
+.fitness-theme .fw-auth-page input:focus,.fitness-theme .fw-auth-page select:focus{border-color:var(--fw-lime)!important;box-shadow:0 0 0 2px rgba(198,255,46,.14)!important}
+.fitness-theme .fw-auth-page button[type=submit]{background:var(--fw-lime)!important;color:var(--fw-bg)!important;border-radius:2px!important;box-shadow:none!important}
+.fitness-theme .fw-auth-page .rounded-xl,.fitness-theme .fw-auth-page .rounded-2xl,.fitness-theme .fw-auth-page .rounded-full{border-radius:2px!important}
+.fitness-theme .fw-auth-page .border-white\/\[0\.07\],.fitness-theme .fw-auth-page .border-white\/10{border-color:var(--fw-rule)!important}
+.fitness-theme .chat-layout{background:var(--fw-bg)!important;color:var(--fw-bone)}
+.fitness-theme .chat-layout h1{font-family:var(--fw-display)!important;letter-spacing:-.02em}
+.fitness-theme .chat-sidebar,.fitness-theme .chat-input-container{background:#0c0d0b!important;border-color:var(--fw-rule)!important}
+.fitness-theme .chat-topbar{background:rgba(8,9,8,.94)!important;border-color:var(--fw-rule)!important}
+.fitness-theme .chat-textarea{background:#11120f!important;border-color:var(--fw-rule)!important;border-radius:2px!important;color:var(--fw-bone)!important}
+.fitness-theme .chat-textarea:focus{border-color:var(--fw-lime)!important;box-shadow:0 0 0 2px rgba(198,255,46,.14)}
+.fitness-theme .nav-pill.active,.fitness-theme .faq-item:hover{background:rgba(198,255,46,.1)!important;color:var(--fw-lime)!important}
+.fitness-theme .faq-item{border-radius:2px!important}
+.fitness-theme .chat-layout button[style*="linear-gradient"]{background:var(--fw-lime)!important;border-radius:2px!important;color:var(--fw-bg)}
+.fitness-theme .chat-layout button[style*="linear-gradient"] svg{color:var(--fw-bg)!important}
+@media(max-width:767px){.fitness-theme .fw-app-layout{padding-top:60px}.fitness-theme .fw-navbar>div{padding-left:18px;padding-right:18px}.fitness-theme .fw-auth-page{display:flex;flex-direction:column}.fitness-theme .fw-auth-page>div:first-child{display:none}.fitness-theme .fw-auth-page>div:nth-child(2){min-height:calc(100vh - 60px);padding:28px 22px}.fitness-theme .chat-layout{height:100dvh!important}}
+@media(prefers-reduced-motion:reduce){.fitness-theme *, .fitness-theme *::before,.fitness-theme *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
