@@ -5,6 +5,7 @@ import { Card } from '../components/ui/Card';
 import { Flame, Target, Activity, Save, Check, X, Edit3, ChevronDown, Salad, ArrowRight, Dumbbell, User, TrendingUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl, readApiResponse } from '../lib/api';
 import {
   Chart as ChartJS,
   CategoryScale, LinearScale, PointElement, LineElement, BarElement,
@@ -14,11 +15,9 @@ import { Line, Bar } from 'react-chartjs-2';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, Filler);
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // ─── Stat Card (with mini sparkline + trend) ─────────────────────────────────
-const MOCK_SPARK = [3,5,4,7,6,8,7];
 const StatCard = ({ title, value, sub, icon, color = '#C6FF2E', trend, sparkData }) => (
   <motion.div
     variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } } }}
@@ -49,9 +48,9 @@ const StatCard = ({ title, value, sub, icon, color = '#C6FF2E', trend, sparkData
       {sub && <p className="text-[11px] text-gray-600 leading-snug mb-3">{sub}</p>}
 
       {/* Mini sparkline */}
-      {sparkData && (
+      {sparkData?.length > 1 && (
         <div className="flex items-end gap-0.5 h-8 mt-auto">
-          {(sparkData || MOCK_SPARK).map((v, i, arr) => (
+          {sparkData.map((v, i, arr) => (
             <div key={i}
               className="flex-1 rounded-sm transition-all duration-300"
               style={{
@@ -77,11 +76,11 @@ const ProfileEditor = ({ user, onSave }) => {
     targetWeight: user?.targetWeight || '',
     height: user?.height || '',
     age: user?.age || '',
-    dailyCalorieTarget: user?.dailyCalorieTarget || '',
-    workoutDaysPerWeek: user?.workoutDaysPerWeek || '',
-    fitnessGoal: user?.fitnessGoal || 'general fitness',
-    experienceLevel: user?.experienceLevel || 'beginner',
-    dietPreference: user?.dietPreference || 'non vegetarian',
+    dailyCalorieTarget: user?.dailyCalorieTarget ?? '',
+    workoutDaysPerWeek: user?.workoutDaysPerWeek ?? '',
+    fitnessGoal: user?.fitnessGoal || '',
+    experienceLevel: user?.experienceLevel || '',
+    dietPreference: user?.dietPreference || '',
   });
 
   // Sync form when user data loads
@@ -92,11 +91,11 @@ const ProfileEditor = ({ user, onSave }) => {
         targetWeight: user.targetWeight || '',
         height: user.height || '',
         age: user.age || '',
-        dailyCalorieTarget: user.dailyCalorieTarget || 2200,
-        workoutDaysPerWeek: user.workoutDaysPerWeek || 4,
-        fitnessGoal: user.fitnessGoal || 'general fitness',
-        experienceLevel: user.experienceLevel || 'beginner',
-        dietPreference: user.dietPreference || 'non vegetarian',
+        dailyCalorieTarget: user.dailyCalorieTarget ?? '',
+        workoutDaysPerWeek: user.workoutDaysPerWeek ?? '',
+        fitnessGoal: user.fitnessGoal || '',
+        experienceLevel: user.experienceLevel || '',
+        dietPreference: user.dietPreference || '',
       });
     }
   }, [user]);
@@ -122,17 +121,14 @@ const ProfileEditor = ({ user, onSave }) => {
     payload.dailyCalorieTarget = parseNum(payload.dailyCalorieTarget);
     payload.workoutDaysPerWeek = parseNum(payload.workoutDaysPerWeek);
 
-    console.log('[Dashboard] Saving payload:', payload);
 
     const result = await onSave(payload);
     setSaving(false);
     
     if (result?.success) {
-      console.log('[Dashboard] Save successful');
       setSaved(true);
       setTimeout(() => { setSaved(false); setOpen(false); }, 1400);
     } else {
-      console.error('[Dashboard] Save failed:', result?.error);
       setError(result?.error || 'Failed to update profile');
     }
   };
@@ -145,7 +141,7 @@ const ProfileEditor = ({ user, onSave }) => {
     { label: 'Target Weight (kg)',  name: 'targetWeight',       type: 'number', placeholder: 'e.g. 65' },
     { label: 'Height (cm)',         name: 'height',             type: 'number', placeholder: 'e.g. 175' },
     { label: 'Age',                 name: 'age',                type: 'number', placeholder: 'e.g. 25' },
-    { label: 'Daily Calorie Target',name: 'dailyCalorieTarget', type: 'number', placeholder: 'e.g. 2200' },
+    { label: 'Daily Calorie Target',name: 'dailyCalorieTarget', type: 'number', placeholder: 'Enter a target' },
     { label: 'Workout Days / Week', name: 'workoutDaysPerWeek', type: 'number', placeholder: '1–7' },
   ];
 
@@ -248,6 +244,7 @@ const ProfileEditor = ({ user, onSave }) => {
                   <div>
                     <label className="text-[10px] text-gray-500 uppercase tracking-widest mb-1.5 block">Fitness Goal</label>
                     <select name="fitnessGoal" value={form.fitnessGoal} onChange={handleChange} className={sCls}>
+                      <option value="">Choose a goal</option>
                       <option value="fat loss">Fat Loss</option>
                       <option value="muscle gain">Muscle Gain</option>
                       <option value="strength">Strength Focus</option>
@@ -259,6 +256,7 @@ const ProfileEditor = ({ user, onSave }) => {
                   <div>
                     <label className="text-[10px] text-gray-500 uppercase tracking-widest mb-1.5 block">Experience Level</label>
                     <select name="experienceLevel" value={form.experienceLevel} onChange={handleChange} className={sCls}>
+                      <option value="">Choose a level</option>
                       <option value="beginner">Beginner</option>
                       <option value="intermediate">Intermediate</option>
                       <option value="advanced">Advanced</option>
@@ -267,6 +265,7 @@ const ProfileEditor = ({ user, onSave }) => {
                   <div>
                     <label className="text-[10px] text-gray-500 uppercase tracking-widest mb-1.5 block">Diet Preference</label>
                     <select name="dietPreference" value={form.dietPreference} onChange={handleChange} className={sCls}>
+                      <option value="">Choose a preference</option>
                       <option value="vegetarian">Vegetarian</option>
                       <option value="non vegetarian">Non-Vegetarian</option>
                       <option value="vegan">Vegan</option>
@@ -403,11 +402,11 @@ export const Dashboard = () => {
     const headers = { Authorization: `Bearer ${token}` };
     try {
       const [trackerRes, streakRes, workoutRes, dietRes, progressRes] = await Promise.all([
-        fetch(`${API}/api/tracker`, { headers }),
-        fetch(`${API}/api/tracker/streak`, { headers }),
-        fetch(`${API}/api/workouts`, { headers }),
-        fetch(`${API}/api/diet/user/${user?._id || localStorage.getItem('userId')}`, { headers }),
-        fetch(`${API}/api/progress/${user?._id || localStorage.getItem('userId')}`, { headers }),
+        fetch(apiUrl('/api/tracker'), { headers }),
+        fetch(apiUrl('/api/tracker/streak'), { headers }),
+        fetch(apiUrl('/api/workouts'), { headers }),
+        fetch(apiUrl('/api/diet/user/current'), { headers }),
+        fetch(apiUrl('/api/progress/current'), { headers }),
       ]);
 
       if (trackerRes.ok) setTracker(await trackerRes.json());
@@ -423,7 +422,7 @@ export const Dashboard = () => {
 
   const handleToggle = async (day, field, value) => {
     try {
-      const res = await fetch(`${API}/api/tracker/${day}`, {
+      const res = await fetch(apiUrl(`/api/tracker/${day}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ [field]: value }),
@@ -435,7 +434,7 @@ export const Dashboard = () => {
   // ── Computed stats ──
   const currentWeight = user?.weight || '—';
   const targetWeight = user?.targetWeight || '—';
-  const calorieTarget = user?.dailyCalorieTarget || 2200;
+  const calorieTarget = user?.dailyCalorieTarget;
   
   // Latest saved diet plan totals (for stat card)
   const latestDiet = diets[0];
@@ -452,12 +451,8 @@ export const Dashboard = () => {
 
   // ── Chart data from saved workouts ──
   const last7Workouts = workouts.slice(0, 7).reverse();
-  const chartLabels = last7Workouts.length > 0
-    ? last7Workouts.map(w => new Date(w.date).toLocaleDateString([], { month: 'short', day: 'numeric' }))
-    : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const chartExercises = last7Workouts.length > 0
-    ? last7Workouts.map(w => w.exercises?.length || 0)
-    : [0, 0, 0, 0, 0, 0, 0];
+  const chartLabels = last7Workouts.map(w => new Date(w.date).toLocaleDateString([], { month: 'short', day: 'numeric' }));
+  const chartExercises = last7Workouts.map(w => w.exercises?.length || 0);
 
   const barChartData = {
     labels: chartLabels,
@@ -474,19 +469,8 @@ export const Dashboard = () => {
   // ── Chart data from progress logs ──
   // Display the last 14 entries for weight progression
   const lastProgressLogs = [...progressLogs].slice(-14);
-  let weightChartLabels = lastProgressLogs.length > 0
-    ? lastProgressLogs.map(p => new Date(p.date).toLocaleDateString([], { month: 'short', day: 'numeric' }))
-    : ['Today'];
-  let weightChartDataValues = lastProgressLogs.length > 0
-    ? lastProgressLogs.map(p => p.weight)
-    : [currentWeight !== '—' ? currentWeight : 0];
-
-  if (weightChartDataValues.length === 1 && currentWeight !== '—') {
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    weightChartLabels.unshift(yesterday.toLocaleDateString([], { month: 'short', day: 'numeric' }));
-    weightChartDataValues.unshift(weightChartDataValues[0]);
-  }
+  const weightChartLabels = lastProgressLogs.map(p => new Date(p.date).toLocaleDateString([], { month: 'short', day: 'numeric' }));
+  const weightChartDataValues = lastProgressLogs.filter(p => Number.isFinite(Number(p.weight))).map(p => Number(p.weight));
 
   const weightChartData = {
     labels: weightChartLabels,
@@ -615,25 +599,22 @@ export const Dashboard = () => {
             sparkData={weightChartDataValues.slice(-7).map(Number)}
           />
           <StatCard
-            title="Active Streak" value={`${streak} Days`}
+            title="Active Streak" value={streak > 0 ? `${streak} Days` : '—'}
             sub="Workout consistency"
             icon={<Flame className="w-5 h-5" style={{ color: '#F97316' }} />}
-            color="#F97316" trend={streak > 3 ? 'up' : 'flat'}
-            sparkData={[1,2,3,4,5,6,streak > 0 ? streak : 1]}
+            color="#F97316"
           />
           <StatCard
             title="Weekly Goal" value={`${workoutConsistency}%`}
             sub="Completion rate"
             icon={<Activity className="w-5 h-5" style={{ color: '#C6FF2E' }} />}
-            color="#C6FF2E" trend={workoutConsistency >= 70 ? 'up' : 'down'}
-            sparkData={[40,55,50,65,60,70,workoutConsistency]}
+            color="#C6FF2E"
           />
           <StatCard
-            title="Calorie Intake" value={latestDietCals > 0 ? `${currentIntake}` : '—'}
-            sub={latestDietCals > 0 ? `Target: ${calorieTarget} kcal` : `Target: ${calorieTarget} kcal`}
+            title="Latest Meal Plan" value={latestDietCals > 0 ? `${currentIntake} kcal` : '—'}
+            sub={latestDietCals > 0 ? 'Estimated plan total' : calorieTarget ? `Profile target: ${calorieTarget} kcal` : 'Generate a plan to see its estimate'}
             icon={<Salad className="w-5 h-5" style={{ color: '#C6FF2E' }} />}
-            color="#F2EFE6" trend={latestDietCals > 0 ? 'up' : 'flat'}
-            sparkData={[1800,2100,1900,2200,2000,2400,latestDietCals || calorieTarget]}
+            color="#F2EFE6"
           />
         </motion.div>
 
@@ -675,7 +656,7 @@ export const Dashboard = () => {
                 <span className="badge badge-cyan">Historical</span>
               </div>
               <div className="flex-1 w-full relative">
-                {progressLogs.length > 0
+                {weightChartDataValues.length > 0
                   ? <Line data={weightChartData} options={chartOptions} />
                   : <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
                       <Target className="w-8 h-8 text-gray-700" />
@@ -703,7 +684,7 @@ export const Dashboard = () => {
                     <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Latest Session</p>
                     <p className="text-white text-sm font-semibold">
                       {latestWorkout.exercises?.length || 0} exercises ·{' '}
-                      <span className="capitalize text-neonCyan/90">{latestWorkout.difficulty || 'beginner'}</span>
+                      <span className="capitalize text-neonCyan/90">{latestWorkout.difficulty || 'Not provided'}</span>
                     </p>
                     <p className="text-gray-600 text-xs mt-1">{new Date(latestWorkout.date).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</p>
                   </div>
@@ -788,7 +769,7 @@ export const Dashboard = () => {
                     >
                       <div className="flex items-center justify-between mb-2">
                         <p className="text-white text-sm font-semibold">{n} exercises</p>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full capitalize" style={{ background: 'rgba(198,255,46,0.1)', color: '#C6FF2E', border: '1px solid rgba(198,255,46,0.2)' }}>{w.difficulty || 'beginner'}</span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full capitalize" style={{ background: 'rgba(198,255,46,0.1)', color: '#C6FF2E', border: '1px solid rgba(198,255,46,0.2)' }}>{w.difficulty || 'Not provided'}</span>
                       </div>
                       <p className="text-gray-600 text-xs line-clamp-2">{preview}</p>
                       <p className="text-gray-700 text-[11px] mt-2">{new Date(w.date).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}{w.completed && <span className="ml-2 text-neonGreen">· Done ✓</span>}</p>

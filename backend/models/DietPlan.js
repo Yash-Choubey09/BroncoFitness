@@ -18,6 +18,8 @@ const dietPlanSchema = new mongoose.Schema({
   protein:   { type: Number },
   carbs:     { type: Number },
   fat:       { type: Number },
+  planName:  { type: String },
+  nutritionDisclaimer: { type: String },
   breakfast: mealSchema,
   lunch:     mealSchema,
   dinner:    mealSchema,

@@ -26,7 +26,7 @@ Ensure you are in the project root directory (`c:\Users\LENOVO\Desktop\AGAutonom
    npm install
    ```
 3. Set your Environment Variables:
-   Open `backend/.env` and ensure the `MONGODB_URI` aligns with your DB. For AI logic to work properly, you should add your `AI_API_KEY` (e.g., Google Gemini) if you switch out the mocked responses.
+   Copy `backend/.env.example` to `backend/.env`, then set `MONGODB_URI` and a long random `JWT_SECRET`. Add `CLIENT_URL` for the frontend origin. Meal and chat generation require a configured provider key (`GEMINI_API_KEY` or `HF_API_KEY`); those features return a clear error when no provider is configured.
    
 4. Start the backend server:
    ```bash
@@ -42,7 +42,8 @@ Ensure you are in the project root directory (`c:\Users\LENOVO\Desktop\AGAutonom
    ```bash
    npm install
    ```
-3. Start the Vite development server:
+3. Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` to the deployed API origin (for local development, `http://localhost:5000`). Rebuild the frontend after changing this value.
+4. Start the Vite development server:
    ```bash
    npm run dev
    ```

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Send, User, RotateCcw, Loader2, Copy, Check, ChevronDown, Zap, Search, MessageSquare, Info, Star, Hash, Bookmark, TrendingUp, Shield, Activity } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Link, useLocation } from 'react-router-dom';
-import { getResponse } from '../utils/fitnessIntelligence';
+import { apiUrl, readApiResponse } from '../lib/api';
 
 // Safety: Replaced icons that might not exist in old lucide versions
 const ShieldCheck = Shield;
@@ -179,23 +179,17 @@ export const Chatbot = () => {
     setInput('');
     setIsThinking(true);
 
-    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-    let replied = false;
     try {
-      const res = await fetch(`${API_URL}/api/ai/chat`, {
+      const res = await fetch(apiUrl('/api/ai/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: msg }),
       });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.reply) { setMessages(p => [...p, { role: 'ai', text: data.reply }]); replied = true; }
-      }
-    } catch (_) {}
-
-    if (!replied) {
-      await new Promise(r => setTimeout(r, 700));
-      setMessages(p => [...p, { role: 'ai', text: getResponse(msg) }]);
+      const data = await readApiResponse(res);
+      if (!data.reply) throw new Error('The coach returned an empty response.');
+      setMessages(p => [...p, { role: 'ai', text: data.reply }]);
+    } catch (err) {
+      setMessages(p => [...p, { role: 'error', text: err.message || 'The coach is unavailable. Please try again.' }]);
     }
     setIsThinking(false);
   }, [input, isThinking]);

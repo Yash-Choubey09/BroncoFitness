@@ -3,7 +3,7 @@ import { getAIResponse } from '../utils/gemini.js';
 
 const router = express.Router();
 
-// POST /api/ai/chat — open (no auth required for demo)
+// POST /api/ai/chat — fitness coach endpoint
 router.post('/chat', async (req, res) => {
   try {
     const { message, history } = req.body;

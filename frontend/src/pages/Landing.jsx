@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, ArrowDown, ArrowRight, Check, ChevronDown, Dumbbell, Heart, MoveUpRight, Play, Sparkles, Timer, Zap } from 'lucide-react';
 import { Navbar } from '../components/layout/Navbar';
@@ -50,33 +50,22 @@ function ViewportVideo({ className, poster, src, label }) {
 }
 
 function PlanBuilder() {
-  const [goal, setGoal] = useState('Build strength');
-  const [days, setDays] = useState(4);
-  const [level, setLevel] = useState('Intermediate');
-  const volumes = useMemo(() => Array.from({ length: 8 }, (_, i) => Math.round((days * (level === 'Beginner' ? 25 : level === 'Advanced' ? 48 : 36)) * (i < 6 ? .6 + i * .08 : 1.08 - (i - 6) * .18))), [days, level]);
   return <div className="fw-planner-card">
-    <div className="fw-card-top"><span className="fw-live"><i /> YOUR STARTING POINT</span><span className="fw-mono">01 / 03</span></div>
-    <h3>Make it yours.</h3>
-    <p className="fw-card-copy">A few details in. A plan that fits your actual week out.</p>
-    <label className="fw-field-label" htmlFor="fw-goal">YOUR FOCUS</label>
-    <div className="fw-select-wrap"><select id="fw-goal" value={goal} onChange={e => setGoal(e.target.value)}><option>Build strength</option><option>Lose body fat</option><option>Improve endurance</option><option>Move more often</option></select><ChevronDown size={16}/></div>
-    <div className="fw-setting"><div><span className="fw-field-label">DAYS YOU CAN TRAIN</span><b>{days} <small>days / week</small></b></div><input aria-label="Training days per week" type="range" min="2" max="6" value={days} onChange={e => setDays(+e.target.value)} /></div>
-    <div className="fw-levels" role="group" aria-label="Training experience">{['Beginner', 'Intermediate', 'Advanced'].map(item => <button type="button" key={item} aria-pressed={level === item} onClick={() => setLevel(item)}>{item}</button>)}</div>
-    <div className="fw-chart-head"><span>8-WEEK TRAINING RHYTHM</span><span>{goal.toUpperCase()}</span></div>
-    <div className="fw-bars" aria-label="Illustrative eight week training progression">{volumes.map((v, i) => <div key={i} className="fw-bar-col"><span style={{ height: `${Math.max(18, v / Math.max(...volumes) * 100)}%` }} /><small>W{i + 1}</small></div>)}</div>
-    <Link className="fw-button fw-button-dark fw-full" to="/signup">Build my plan <ArrowRight size={17}/></Link>
-    <p className="fw-disclaimer">A starting template. Your coach adjusts as you go.</p>
+    <div className="fw-card-top"><span className="fw-live"><i /> YOUR ACCOUNT</span></div>
+    <h3>Start with your goals.</h3>
+    <p className="fw-card-copy">Your plan is created from the goals, schedule and experience you add to your profile.</p>
+    <ul className="fw-check-list"><li><Check size={15}/> Choose the days you can train</li><li><Check size={15}/> Pick your experience level</li><li><Check size={15}/> Save your routine to your account</li></ul>
+    <Link className="fw-button fw-button-dark fw-full" to="/signup">Create your account <ArrowRight size={17}/></Link>
+    <p className="fw-disclaimer">No activity or progress is recorded until you log in and save it.</p>
   </div>;
 }
 
 function WorkoutPreview() {
-  return <div className="fw-phone-wrap"><div className="fw-phone"><div className="fw-phone-notch"/><ViewportVideo className="fw-phone-video" src={`${MEDIA}gallop-close.mp4`} poster={`${MEDIA}poster-wide.jpg`} label="Training session preview"/><div className="fw-phone-overlay"><div className="fw-phone-date">WEDNESDAY · WEEK 04</div><div className="fw-session-pill"><span className="fw-session-icon"><Dumbbell size={16}/></span><span><small>TODAY'S SESSION</small><b>Full body · 42 min</b></span><ArrowRight size={16}/></div><div className="fw-coach-note"><span className="fw-coach-avatar">F</span><span><small>YOUR COACH</small><b>Keep it steady today.<br/>Good work stacks up.</b></span></div><button className="fw-start-button" type="button"><Play size={15} fill="currentColor"/> START SESSION</button></div></div><div className="fw-float-metric"><span className="fw-metric-icon"><Heart size={15}/></span><span><small>RECOVERY</small><b>Ready to go</b></span><span className="fw-ready-dot"/></div><div className="fw-float-week"><small>WEEKLY CONSISTENCY</small><b>4 <i>/ 5</i></b><div className="fw-week-dots">{WEEK.map((d,i)=><span key={d} className={i < 4 ? 'is-done' : ''} title={d}>{d[0]}</span>)}</div></div></div>;
+  return <div className="fw-phone-wrap"><div className="fw-phone"><div className="fw-phone-notch"/><ViewportVideo className="fw-phone-video" src={`${MEDIA}gallop-close.mp4`} poster={`${MEDIA}poster-wide.jpg`} label="Training session preview"/><div className="fw-phone-overlay"><div className="fw-phone-date">YOUR TRAINING SPACE</div><div className="fw-session-pill"><span className="fw-session-icon"><Dumbbell size={16}/></span><span><small>YOUR PLAN</small><b>Added from your account</b></span></div><div className="fw-coach-note"><span className="fw-coach-avatar">B</span><span><small>YOUR COACH</small><b>Your profile and saved activity<br/>shape what appears here.</b></span></div><Link className="fw-start-button" to="/signup">CREATE YOUR ACCOUNT <ArrowRight size={15}/></Link></div></div><div className="fw-float-metric"><span className="fw-metric-icon"><Activity size={15}/></span><span><small>YOUR PROGRESS</small><b>Shown from your logs</b></span></div></div>;
 }
 
 function SignupForm() {
-  const [email, setEmail] = useState(''); const [status, setStatus] = useState('');
-  function submit(e) { e.preventDefault(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus('That email address needs another look.'); return; } setStatus('You’re on the list. Your first week starts here.'); }
-  return <form className="fw-signup" onSubmit={submit} noValidate><label className="sr-only" htmlFor="fw-email">Email address</label><input id="fw-email" type="email" placeholder="Your email address" value={email} onChange={e=>{setEmail(e.target.value);setStatus('');}} aria-describedby="fw-email-status"/><button className="fw-button fw-button-dark" type="submit">Get started <ArrowRight size={17}/></button><p id="fw-email-status" className="fw-form-status" aria-live="polite">{status || 'No card. No drama. Just a better routine.'}</p></form>;
+  return <div className="fw-signup"><Link className="fw-button fw-button-dark" to="/signup">Create your account <ArrowRight size={17}/></Link><p className="fw-form-status">Your account keeps your profile, saved plans and logged progress together.</p></div>;
 }
 
 const FAQS = [

@@ -140,11 +140,10 @@ export const ExerciseCard = ({ exercise, isExpanded, onClick, index = 0, isAiRec
           </div>
 
           {/* Stats mini-grid */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {[
               { icon: <Zap className="w-3.5 h-3.5" />, label: 'Sets', value: exercise.sets || '3' },
-              { icon: <Target className="w-3.5 h-3.5" />, label: 'Reps', value: exercise.reps || '12' },
-              { icon: <BarChart3 className="w-3.5 h-3.5" />, label: 'Cal', value: exercise.caloriesBurned || exercise.calories || '~50 kcal' },
+              { icon: <Target className="w-3.5 h-3.5" />, label: 'Reps', value: exercise.reps || '—' },
             ].map(({ icon, label, value }) => (
               <div
                 key={label}

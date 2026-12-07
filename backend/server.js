@@ -16,20 +16,22 @@ import trackerRoutes from './routes/trackerRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 // Middleware
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origin is not allowed by CORS'));
+  },
   credentials: true
 }));
 app.use(helmet());
 app.use(morgan('dev'));
-
-// MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB connected successfully'))
-  .catch((err) => console.error('MongoDB connection error:', err));
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -40,9 +42,19 @@ app.use('/api/ai', aiRoutes);
 app.use('/api/tracker', trackerRoutes);
 
 app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'ok', message: 'API is running' });
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ status: ready ? 'ok' : 'unavailable', database: ready ? 'connected' : 'disconnected' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+const start = async () => {
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is required to start the API');
+  if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is required to start the API');
+  await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
+  console.log('MongoDB connected successfully');
+  app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+};
+
+start().catch((error) => {
+  console.error('API startup failed:', error.message);
+  process.exit(1);
 });

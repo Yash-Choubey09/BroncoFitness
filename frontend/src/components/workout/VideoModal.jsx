@@ -85,7 +85,6 @@ export const VideoModal = ({ exercise, onClose }) => {
               {[
                 { label: 'Sets', value: exercise.sets },
                 { label: 'Reps', value: exercise.reps },
-                { label: 'Calories', value: exercise.caloriesBurned },
                 { label: 'Equipment', value: exercise.equipment },
               ].map(({ label, value }) => (
                 <div key={label} className="p-3 rounded-xl border border-white/6 bg-white/3 text-center">

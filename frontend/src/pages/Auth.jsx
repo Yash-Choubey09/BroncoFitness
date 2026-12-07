@@ -4,13 +4,14 @@ import { Dumbbell, ArrowRight, Zap, Activity, Apple, Check, Eye, EyeOff } from '
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
+import { apiUrl, readApiResponse } from '../lib/api';
 
 // ── Left brand panel ───────────────────────────────────────────────────────────
 const BrandPanel = ({ isLogin }) => {
   const BULLETS = [
-    { icon: Zap,      color: '#C6FF2E', label: 'AI-Generated Workouts',   sub: 'Personalized protocols in seconds' },
-    { icon: Apple,    color: '#C6FF2E', label: 'Smart Nutrition Plans',    sub: 'Macro-precise meal guides' },
-    { icon: Activity, color: '#F2EFE6', label: 'Real-Time Progress',       sub: 'Charts, streaks & weekly logs' },
+    { icon: Zap,      color: '#C6FF2E', label: 'Workout planning',        sub: 'Build and save a routine for your goals' },
+    { icon: Apple,    color: '#C6FF2E', label: 'Meal planning',            sub: 'Create a meal plan for your selected goal' },
+    { icon: Activity, color: '#F2EFE6', label: 'Progress tracking',       sub: 'Your activity, when you choose to log it' },
   ];
 
   return (
@@ -83,38 +84,11 @@ const BrandPanel = ({ isLogin }) => {
         </motion.div>
       </div>
 
-      {/* Floating metric card */}
-      <motion.div
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative z-10 rounded-2xl p-5"
-        style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', backdropFilter: 'blur(16px)' }}
-      >
-        <div className="flex items-center justify-between mb-3">
-          <div>
-            <p className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">AI Coach</p>
-            <p className="text-white font-black text-lg font-heading">Weekly Protocol</p>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#C6FF2E] animate-pulse" />
-            <span className="text-[11px] text-[#C6FF2E] font-bold">Live</span>
-          </div>
-        </div>
-        <div className="flex gap-1.5 items-end h-10">
-          {[40, 65, 50, 80, 70, 90, 60].map((h, i) => (
-            <div key={i} className="flex-1 rounded-sm transition-all duration-500"
-              style={{ height: `${h}%`, background: i === 5 ? '#C6FF2E' : 'rgba(255,255,255,0.12)' }} />
-          ))}
-        </div>
-        <div className="mt-3 flex gap-3">
-          {[{label:'Streak', val:'14 Days', color:'#C6FF2E'}, {label:'Protein', val:'182g', color:'#C6FF2E'}, {label:'Kcal', val:'2,840', color:'#F2EFE6'}].map(s => (
-            <div key={s.label} className="flex-1 rounded-xl px-2 py-1.5 text-center" style={{ background: 'rgba(255,255,255,0.04)' }}>
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest">{s.label}</p>
-              <p className="text-sm font-black font-heading" style={{ color: s.color }}>{s.val}</p>
-            </div>
-          ))}
-        </div>
-      </motion.div>
+      <div className="relative z-10 rounded-2xl p-5" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+        <p className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Your space</p>
+        <p className="text-white font-semibold mt-2">Plans and progress you choose to track.</p>
+        <p className="text-gray-500 text-sm mt-1">Your dashboard starts with your account, then grows with your activity.</p>
+      </div>
     </div>
   );
 };
@@ -130,7 +104,8 @@ export const Auth = () => {
 
   const [formData, setFormData] = useState({
     name: '', email: '', password: '',
-    fitnessGoal: 'general fitness', experienceLevel: 'beginner',
+    fitnessGoal: '', experienceLevel: '',
+    dietPreference: '',
   });
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -141,19 +116,18 @@ export const Auth = () => {
     setError(null);
     try {
       const body = isLogin
-        ? { email: formData.email, password: formData.password }
-        : formData;
-      const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-      const res = await fetch(`${API}/api/auth/${isLogin ? 'login' : 'register'}`, {
+        ? { email: formData.email.trim().toLowerCase(), password: formData.password }
+        : { ...formData, name: formData.name.trim(), email: formData.email.trim().toLowerCase() };
+      const res = await fetch(apiUrl(`/api/auth/${isLogin ? 'login' : 'signup'}`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      const data = await res.json();
-      if (res.ok) { login({ token: data.token, user: data }); navigate('/dashboard'); }
-      else setError(data.message || 'Authentication failed');
-    } catch {
-      setError('Network error. Is the server running?');
+      const data = await readApiResponse(res);
+      login({ token: data.token, user: data });
+      navigate('/dashboard', { replace: true });
+    } catch (err) {
+      setError(err.message || 'Could not sign in. Check your connection and try again.');
     } finally { setLoading(false); }
   };
 
@@ -252,17 +226,29 @@ export const Auth = () => {
                   {/* Full name */}
                   <div>
                     <label className="text-[11px] text-gray-500 uppercase tracking-widest font-bold block mb-1.5">Full Name</label>
-                    <input name="name" type="text" placeholder="e.g. Alex Johnson" required
+                    <input name="name" type="text" placeholder="Your name" autoComplete="name" maxLength={80} required
                       onChange={handleChange}
                       className={`${iCls} ${iFocus}`} style={iStyle} />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] text-gray-500 uppercase tracking-widest font-bold block mb-1.5">Diet preference</label>
+                    <select name="dietPreference" value={formData.dietPreference} onChange={handleChange} required
+                      className={`${iCls} ${iFocus} appearance-none`} style={iStyle}>
+                      <option value="" disabled>Select a preference</option>
+                      <option value="vegetarian">Vegetarian</option>
+                      <option value="non vegetarian">No restriction</option>
+                      <option value="vegan">Vegan</option>
+                    </select>
                   </div>
 
                   {/* Fitness Goal + Level */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-[11px] text-gray-500 uppercase tracking-widest font-bold block mb-1.5">Goal</label>
-                      <select name="fitnessGoal" onChange={handleChange}
-                        className={`${iCls} ${iFocus} appearance-none`} style={iStyle}>
+                      <select name="fitnessGoal" value={formData.fitnessGoal} onChange={handleChange}
+                        className={`${iCls} ${iFocus} appearance-none`} style={iStyle} required>
+                        <option value="" disabled>Select a goal</option>
                         <option value="fat loss">Fat Loss</option>
                         <option value="muscle gain">Muscle Gain</option>
                         <option value="general fitness">General</option>
@@ -271,8 +257,9 @@ export const Auth = () => {
                     </div>
                     <div>
                       <label className="text-[11px] text-gray-500 uppercase tracking-widest font-bold block mb-1.5">Level</label>
-                      <select name="experienceLevel" onChange={handleChange}
-                        className={`${iCls} ${iFocus} appearance-none`} style={iStyle}>
+                      <select name="experienceLevel" value={formData.experienceLevel} onChange={handleChange}
+                        className={`${iCls} ${iFocus} appearance-none`} style={iStyle} required>
+                        <option value="" disabled>Select a level</option>
                         <option value="beginner">Beginner</option>
                         <option value="intermediate">Intermediate</option>
                         <option value="advanced">Advanced</option>
@@ -286,7 +273,7 @@ export const Auth = () => {
             {/* Email */}
             <div>
               <label className="text-[11px] text-gray-500 uppercase tracking-widest font-bold block mb-1.5">Email</label>
-              <input name="email" type="email" placeholder="you@email.com" required
+              <input name="email" type="email" placeholder="you@email.com" autoComplete="email" maxLength={254} required
                 onChange={handleChange}
                 className={`${iCls} ${iFocus}`} style={iStyle} />
             </div>
@@ -295,7 +282,7 @@ export const Auth = () => {
             <div>
               <label className="text-[11px] text-gray-500 uppercase tracking-widest font-bold block mb-1.5">Password</label>
               <div className="relative">
-                <input name="password" type={showPass ? 'text' : 'password'} placeholder="Min 8 characters" required
+                <input name="password" type={showPass ? 'text' : 'password'} placeholder="At least 8 characters" required minLength={8} maxLength={72} autoComplete={isLogin ? 'current-password' : 'new-password'}
                   onChange={handleChange}
                   className={`${iCls} ${iFocus} pr-11`} style={iStyle} />
                 <button type="button" onClick={() => setShowPass(v => !v)}

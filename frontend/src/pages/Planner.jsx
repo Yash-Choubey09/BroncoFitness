@@ -10,8 +10,8 @@ import {
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl, readApiResponse } from '../lib/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,7 +19,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const TABS = [
   { id: 'library', label: 'Exercise Library', icon: <BookOpen className="w-4 h-4" /> },
-  { id: 'generator', label: 'AI Generator', icon: <Zap className="w-4 h-4" /> },
+  { id: 'generator', label: 'Plan Builder', icon: <Zap className="w-4 h-4" /> },
 ];
 
 const MUSCLE_FILTERS = ['All', 'Chest', 'Back', 'Legs', 'Core', 'Arms', 'Cardio', 'Full Body'];
@@ -28,7 +28,10 @@ const DIFFICULTY_FILTERS = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 const GOAL_OPTIONS = [
   { value: 'fat loss',    label: 'Fat Loss',     icon: <Flame className="w-5 h-5" />,    color: 'text-orange-400',  bg: 'bg-orange-400/10',  border: 'border-orange-400/30' },
   { value: 'muscle gain', label: 'Muscle Gain',  icon: <Dumbbell className="w-5 h-5" />, color: 'text-neonCyan',    bg: 'bg-neonCyan/10',    border: 'border-neonCyan/30' },
-  { value: 'endurance',   label: 'Endurance',    icon: <Activity className="w-5 h-5" />, color: 'text-emerald-400', bg: 'bg-emerald-400/10', border: 'border-emerald-400/30' },
+  { value: 'strength',   label: 'Strength',     icon: <Dumbbell className="w-5 h-5" />, color: 'text-neonCyan', bg: 'bg-neonCyan/10', border: 'border-neonCyan/30' },
+  { value: 'stamina',     label: 'Endurance',    icon: <Activity className="w-5 h-5" />, color: 'text-emerald-400', bg: 'bg-emerald-400/10', border: 'border-emerald-400/30' },
+  { value: 'general fitness', label: 'General', icon: <Activity className="w-5 h-5" />, color: 'text-neonGreen', bg: 'bg-neonGreen/10', border: 'border-neonGreen/30' },
+  { value: 'maintenance', label: 'Maintenance', icon: <Target className="w-5 h-5" />, color: 'text-neonGreen', bg: 'bg-neonGreen/10', border: 'border-neonGreen/30' },
 ];
 
 const LEVEL_OPTIONS = [
@@ -52,36 +55,24 @@ export const Planner = () => {
   const { user, isAuthenticated } = useAuth();
 
   // Generator state
-  const [goal, setGoal] = useState(user?.fitnessGoal || 'fat loss');
-  const [level, setLevel] = useState(user?.experienceLevel || 'beginner');
+  const [goal, setGoal] = useState(user?.fitnessGoal || '');
+  const [level, setLevel] = useState(user?.experienceLevel || '');
   const [equipPref, setEquipPref] = useState('Any');
   const [workoutDuration, setWorkoutDuration] = useState(30);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedPlan, setGeneratedPlan] = useState(null);
-  const [completed, setCompleted] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
 
-  const location = useLocation();
 
-  // Validate Data Source & Auto-Generate on Mount / Switch
   useEffect(() => {
-    // strict validation requirement
-    EXERCISE_DATABASE.forEach(ex => {
-      const hasTitle = ex.title;
-      const hasLevel = ex.level;
-      const hasVideo = ex.videoUrl || ex.youtubeId || ex.gifUrl;
-      if (!hasTitle || !ex.category || !hasLevel || !ex.duration || !hasVideo || !ex.thumbnail || !ex.musclesTargeted || !ex.caloriesBurned || !ex.intensity || !ex.equipment) {
-        console.error('Data Validation Error: Missing required fields on exercise', ex.id || hasTitle);
+    EXERCISE_DATABASE.forEach((ex) => {
+      if (!ex.title || !ex.category || !ex.level || !ex.duration || !(ex.videoUrl || ex.youtubeId || ex.gifUrl) || !ex.thumbnail || !ex.musclesTargeted || !ex.intensity || !ex.equipment) {
+        console.warn('Exercise catalogue entry is missing display information.', ex.id);
       }
     });
-
-    if (EXERCISE_DATABASE.length > 0 && activeTab === 'generator') {
-      handleGenerate();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname, activeTab]);
+  }, []);
 
   // Filter exercises for library
   const filtered = EXERCISE_DATABASE.filter((ex) => {
@@ -93,99 +84,31 @@ export const Planner = () => {
   });
 
   const handleGenerate = async () => {
+    if (!goal || !level) { setSaveError('Choose a fitness goal and experience level first.'); return; }
     setIsGenerating(true);
     setGeneratedPlan(null);
-    setCompleted(false);
     setSaved(false);
     setSaveError('');
 
-    const generateLocalPlan = () => {
-      const pickUniqueByCategory = (pool, category, selectedIds) => {
-        const choices = pool.filter((ex) => (ex.category || '').toLowerCase() === category.toLowerCase() && !selectedIds.has(ex.id));
-        if (choices.length === 0) return null;
-        return choices[Math.floor(Math.random() * choices.length)];
-      };
-      const shuffle = (arr) => [...arr].sort(() => 0.5 - Math.random());
-
-      let pool = EXERCISE_DATABASE.filter((ex) => (ex.level || '').toLowerCase() === level.toLowerCase());
-      if (equipPref !== 'Any') {
-        pool = pool.filter((ex) => (ex.equipment || '').toLowerCase() === equipPref.toLowerCase());
-      }
-      if (!pool.length) pool = EXERCISE_DATABASE.filter((ex) => (ex.level || '').toLowerCase() === level.toLowerCase());
-
-      const targetExerciseCount = Math.max(5, Math.min(12, Math.round(workoutDuration / 5)));
-      const categoryOrderByGoal = {
-        'fat loss': ['Cardio', 'Full Body', 'Legs', 'Core', 'Arms', 'Back', 'Chest'],
-        'muscle gain': ['Chest', 'Back', 'Legs', 'Arms', 'Core', 'Full Body', 'Cardio'],
-        endurance: ['Cardio', 'Full Body', 'Core', 'Legs', 'Back', 'Arms', 'Chest'],
-      };
-      const orderedCategories = categoryOrderByGoal[goal] || categoryOrderByGoal['fat loss'];
-
-      const selectedIds = new Set();
-      const selected = [];
-      
-      // Phase 1: Structured (Compound)
-      for (let i = 0; i < targetExerciseCount; i += 1) {
-        const category = orderedCategories[i % orderedCategories.length];
-        const chosen = pickUniqueByCategory(pool, category, selectedIds);
-        if (chosen) {
-          selectedIds.add(chosen.id);
-          selected.push(chosen);
-        }
-      }
-
-      // Phase 2: Padding
-      const remainder = shuffle(pool.filter((ex) => !selectedIds.has(ex.id)));
-      while (selected.length < targetExerciseCount && remainder.length) {
-        selected.push(remainder.shift());
-      }
-
-      return {
-        goal,
-        level,
-        workoutDuration,
-        exercises: selected.map(ex => ({
-          ...ex,
-          title: ex.title || ex.name,
-          youtubeUrl: ex.videoUrl || `https://www.youtube.com/watch?v=${ex.youtubeId}`,
-          musclesTargeted: ex.musclesTargeted || ex.muscle || ex.category,
-          caloriesBurned: ex.caloriesBurned || ex.calories || '~80 kcal'
-        })),
-        date: new Date(),
-      };
-    };
-
     try {
       const token = localStorage.getItem('token');
-      if (isAuthenticated && token) {
-        const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/workouts/generate`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ goal, level, equipment: equipPref, workoutDuration }),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.plan?.exercises?.length) {
-            await new Promise((resolve) => setTimeout(resolve, 900));
-            setGeneratedPlan({ ...data.plan, date: new Date() });
-            setIsGenerating(false);
-            return;
-          }
-        }
-      }
+      if (!isAuthenticated || !token) throw new Error('Sign in to build and save a workout plan.');
+      const res = await fetch(apiUrl('/api/workouts/generate'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ goal, level, equipment: equipPref, workoutDuration }),
+      });
+      const data = await readApiResponse(res);
+      if (!data?.plan?.exercises?.length) throw new Error('No exercises matched these settings. Try changing the equipment or experience level.');
+      setGeneratedPlan({ ...data.plan, date: new Date() });
     } catch (err) {
-      console.error('Backend generator fallback:', err);
+      setSaveError(err.message || 'Could not build a workout plan.');
+    } finally {
+      setIsGenerating(false);
     }
-
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    setGeneratedPlan(generateLocalPlan());
-    setIsGenerating(false);
   };
 
-  // Removed phases logic as AI now returns 7 explicit exercises
+  // The plan builder selects exercises from the site's exercise catalogue.
 
   // GSAP Batch Binding for Library
   useEffect(() => {
@@ -367,7 +290,7 @@ export const Planner = () => {
                         <Zap className="w-4 h-4 text-neonCyan" />
                       </motion.div>
                     </div>
-                    <h2 className="text-sm font-black text-white font-heading uppercase tracking-widest">Configure Protocol</h2>
+                    <h2 className="text-sm font-black text-white font-heading uppercase tracking-widest">Workout preferences</h2>
                   </div>
 
                   {/* Goal selector */}
@@ -466,12 +389,12 @@ export const Planner = () => {
                   {/* Generate button */}
                   <motion.button
                     onClick={handleGenerate}
-                    disabled={isGenerating}
+                    disabled={isGenerating || !goal || !level}
                     whileHover={!isGenerating ? { scale: 1.02, y: -2 } : {}}
                     whileTap={!isGenerating ? { scale: 0.98 } : {}}
                     className="w-full py-4 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm transition-all disabled:opacity-60 bg-gradient-to-r from-neonCyan to-neonGreen hover:shadow-[0_0_30px_rgba(198,255,46,0.3)]"
                   >
-                    {isGenerating ? 'Synthesizing…' : '⚡ Generate Protocol'}
+                    {isGenerating ? 'Building…' : 'Build workout plan'}
                   </motion.button>
                 </div>
               </div>
@@ -550,26 +473,13 @@ export const Planner = () => {
                         <div>
                           <div className="flex items-center gap-2 mb-1">
                             <span className="w-2 h-2 rounded-full bg-neonCyan shadow-[0_0_8px_rgba(198,255,46,0.8)] animate-pulse" />
-                            <h2 className="text-neonCyan text-xs font-black uppercase tracking-widest font-heading">AI Protocol Active</h2>
+                            <h2 className="text-neonCyan text-xs font-black uppercase tracking-widest font-heading">Workout Plan</h2>
                           </div>
                           <p className="text-white font-bold text-lg capitalize font-heading">{generatedPlan.goal} · {generatedPlan.level}</p>
                           <p className="text-gray-500 text-xs mt-0.5">Generated {generatedPlan.date.toLocaleDateString([], { dateStyle: 'medium' })} · {generatedPlan.workoutDuration} min</p>
                         </div>
 
                         <div className="flex gap-3 flex-wrap">
-                          {!completed ? (
-                            <button
-                              onClick={() => setCompleted(true)}
-                              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-neonGreen/10 border border-neonGreen/30 text-neonGreen text-sm font-bold hover:bg-neonGreen/20 transition-all uppercase tracking-widest"
-                            >
-                              <CheckCircle2 className="w-4 h-4" />
-                              Complete
-                            </button>
-                          ) : (
-                            <span className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-neonGreen/15 border border-neonGreen/30 text-neonGreen text-sm font-bold uppercase tracking-widest">
-                              <CheckCircle2 className="w-4 h-4" /> Completed!
-                            </span>
-                          )}
                           {isAuthenticated && !saved && (
                             <button
                               onClick={async () => {
@@ -579,20 +489,20 @@ export const Planner = () => {
                                   const token = localStorage.getItem('token');
                                   const exercises = generatedPlan.exercises.map(ex => ({
                                     name: ex.title || ex.name,
-                                    sets: 3,
+                                    sets: ex.sets || 3,
                                     reps: ex.reps || '10-12',
                                     youtubeUrl: ex.youtubeUrl || ex.videoUrl || `https://www.youtube.com/watch?v=${ex.youtubeId}`,
                                     muscleGroup: ex.musclesTargeted || ex.category || '',
                                     difficulty: ex.level || level,
                                   }));
-                                  const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/workouts`, {
+                                  const res = await fetch(apiUrl('/api/workouts'), {
                                     method: 'POST',
                                     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
                                     body: JSON.stringify({ exercises, difficulty: level }),
                                   });
-                                  if (res.ok) setSaved(true);
-                                  else setSaveError('Save failed. Please login again and retry.');
-                                } catch (err) { console.error(err); }
+                                  await readApiResponse(res);
+                                  setSaved(true);
+                                } catch (err) { setSaveError(err.message || 'Could not save this workout.'); }
                                 finally { setSaving(false); }
                               }}
                               disabled={saving}
@@ -618,11 +528,10 @@ export const Planner = () => {
                       {saveError && <p className="text-xs text-red-400 mt-2">{saveError}</p>}
 
                       {/* Stats bar */}
-                      <div className="grid grid-cols-3 gap-3 mb-2">
+                      <div className="grid grid-cols-2 gap-3 mb-2">
                         {[
-                          { label: 'Total Exercises', value: generatedPlan.exercises.length, color: 'text-neonCyan' },
-                          { label: 'Est. Duration', value: `${generatedPlan.workoutDuration} min`, color: 'text-amber-400' },
-                          { label: 'Est. Calories', value: `~${generatedPlan.exercises.length * 45} kcal`, color: 'text-neonGreen' },
+                          { label: 'Exercises in this plan', value: generatedPlan.exercises.length, color: 'text-neonCyan' },
+                          { label: 'Requested workout time', value: `${generatedPlan.workoutDuration} min`, color: 'text-amber-400' },
                         ].map(({ label, value, color }) => (
                           <div
                             key={label}
@@ -644,7 +553,6 @@ export const Planner = () => {
                             isExpanded={expandedExercise === (ex.id || i)}
                             onClick={() => setExpandedExercise(expandedExercise === (ex.id || i) ? null : (ex.id || i))}
                             index={i}
-                            isAiRecommended={true}
                           />
                         ))}
                       </div>
@@ -670,13 +578,14 @@ export const Planner = () => {
                       </motion.div>
                       <h3 className="text-xl font-black text-white font-syncopate uppercase tracking-widest mb-2">Ready to Generate</h3>
                       <p className="text-gray-500 text-sm font-light text-center max-w-xs">
-                        Select your fitness goal and experience level, then click Generate Protocol.
+                        Select your fitness goal and experience level, then build a plan.
                       </p>
                       <button
                         onClick={handleGenerate}
+                        disabled={!goal || !level || isGenerating}
                         className="mt-8 flex items-center gap-2 px-8 py-3 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm bg-gradient-to-r from-neonCyan to-neonGreen hover:shadow-[0_0_20px_rgba(198,255,46,0.3)] transition-all"
                       >
-                        <Zap className="w-4 h-4" /> Generate Now
+                        <Zap className="w-4 h-4" /> Build Plan
                         <ChevronRight className="w-4 h-4" />
                       </button>
                     </motion.div>

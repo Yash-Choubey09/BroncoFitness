@@ -2,7 +2,7 @@ import Progress from '../models/Progress.js';
 
 export const getProgress = async (req, res) => {
   try {
-    const progressLogs = await Progress.find({ userId: req.params.userId || req.user._id }).sort({ date: 1 });
+    const progressLogs = await Progress.find({ userId: req.user._id }).sort({ date: 1 });
     res.json(progressLogs);
   } catch (error) {
     console.error(error);

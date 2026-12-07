@@ -3,19 +3,23 @@ import { Layout } from '../components/layout/Layout';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Flame, ChevronDown, RotateCcw, Zap,
-  UtensilsCrossed, Pizza, Leaf, Moon, Coffee,
+  UtensilsCrossed, Leaf, Moon, Coffee,
   Salad, Cookie, Target, Dumbbell, Activity,
-  ChevronRight, Droplets, Plus, Minus, CheckCircle2,
-  Apple, TrendingUp, Shield, Save
+  ChevronRight, Plus, Minus, CheckCircle2,
+  Save
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl, readApiResponse } from '../lib/api';
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
 const GOAL_OPTIONS = [
-  { value: 'fat loss',    label: 'Fat Loss',    icon: <Flame className="w-5 h-5" />,    color: 'text-orange-400',  bg: 'bg-orange-400/10',  border: 'border-orange-400/30',  glow: 'rgba(251,146,60,0.3)',   range: '1800–2200 kcal' },
-  { value: 'muscle gain', label: 'Muscle Gain', icon: <Dumbbell className="w-5 h-5" />, color: 'text-neonCyan',    bg: 'bg-neonCyan/10',    border: 'border-neonCyan/30',    glow: 'rgba(198,255,46,0.3)',    range: '2500–3000 kcal' },
-  { value: 'maintenance', label: 'Maintenance', icon: <Activity className="w-5 h-5" />, color: 'text-neonGreen',   bg: 'bg-neonGreen/10',   border: 'border-neonGreen/30',   glow: 'rgba(198,255,46,0.3)',    range: '2200–2500 kcal' },
+  { value: 'strength', label: 'Strength', icon: <Dumbbell className="w-5 h-5" />, color: 'text-neonCyan', bg: 'bg-neonCyan/10', border: 'border-neonCyan/30', glow: 'rgba(198,255,46,0.3)' },
+  { value: 'stamina', label: 'Stamina', icon: <Activity className="w-5 h-5" />, color: 'text-emerald-400', bg: 'bg-emerald-400/10', border: 'border-emerald-400/30', glow: 'rgba(52,211,153,0.3)' },
+  { value: 'general fitness', label: 'General Fitness', icon: <Activity className="w-5 h-5" />, color: 'text-neonGreen', bg: 'bg-neonGreen/10', border: 'border-neonGreen/30', glow: 'rgba(198,255,46,0.3)' },
+  { value: 'fat loss',    label: 'Fat Loss',    icon: <Flame className="w-5 h-5" />,    color: 'text-orange-400',  bg: 'bg-orange-400/10',  border: 'border-orange-400/30',  glow: 'rgba(251,146,60,0.3)' },
+  { value: 'muscle gain', label: 'Muscle Gain', icon: <Dumbbell className="w-5 h-5" />, color: 'text-neonCyan',    bg: 'bg-neonCyan/10',    border: 'border-neonCyan/30',    glow: 'rgba(198,255,46,0.3)' },
+  { value: 'maintenance', label: 'Maintenance', icon: <Target className="w-5 h-5" />, color: 'text-neonGreen', bg: 'bg-neonGreen/10', border: 'border-neonGreen/30', glow: 'rgba(198,255,46,0.3)' },
 ];
 
 const MEAL_CONFIG = {
@@ -29,6 +33,7 @@ const MEAL_CONFIG = {
 const MEAL_SLOTS = ['breakfast', 'lunch', 'dinner', 'snack1', 'snack2'];
 
 const toNumber = (value, fallback = 0) => {
+  if (value === null || value === undefined || value === '') return fallback;
   if (typeof value === 'number' && Number.isFinite(value)) return value;
   if (typeof value === 'string') {
     const match = value.match(/-?\d+(\.\d+)?/);
@@ -43,10 +48,10 @@ const toNumber = (value, fallback = 0) => {
 
 const normalizeMeal = (meal, fallbackName = 'Meal') => {
   if (!meal) return null;
-  const calories = toNumber(meal.calories, 0);
-  const protein = toNumber(meal.protein, calories ? Math.round((calories * 0.30) / 4) : 0);
-  const carbs = toNumber(meal.carbs, calories ? Math.round((calories * 0.45) / 4) : 0);
-  const fat = toNumber(meal.fat, calories ? Math.round((calories * 0.25) / 9) : 0);
+  const calories = toNumber(meal.calories, null);
+  const protein = toNumber(meal.protein, null);
+  const carbs = toNumber(meal.carbs, null);
+  const fat = toNumber(meal.fat, null);
   return {
     ...meal,
     name: meal.name || fallbackName,
@@ -58,7 +63,7 @@ const normalizeMeal = (meal, fallbackName = 'Meal') => {
   };
 };
 
-const normalizeDietPlan = (rawPlan, fallbackGoal = 'fat loss') => {
+const normalizeDietPlan = (rawPlan, fallbackGoal = '') => {
   if (!rawPlan) return null;
 
   const plan = { ...rawPlan };
@@ -91,7 +96,7 @@ const normalizeDietPlan = (rawPlan, fallbackGoal = 'fat loss') => {
 
   const normalized = {
     ...plan,
-    goal: (plan.goal || fallbackGoal || 'fat loss').toLowerCase(),
+    goal: (plan.goal || fallbackGoal || '').toLowerCase(),
     breakfast,
     lunch,
     dinner,
@@ -99,41 +104,32 @@ const normalizeDietPlan = (rawPlan, fallbackGoal = 'fat loss') => {
     snack2,
   };
 
-  const totalsFromMeals = {
-    calories: MEAL_SLOTS.reduce((s, slot) => s + (normalized[slot]?.calories || 0), 0),
-    protein: MEAL_SLOTS.reduce((s, slot) => s + (normalized[slot]?.protein || 0), 0),
-    carbs: MEAL_SLOTS.reduce((s, slot) => s + (normalized[slot]?.carbs || 0), 0),
-    fat: MEAL_SLOTS.reduce((s, slot) => s + (normalized[slot]?.fat || 0), 0),
+  const sumMealValue = (key) => {
+    const values = MEAL_SLOTS.map((slot) => normalized[slot]?.[key]).filter(Number.isFinite);
+    return values.length ? values.reduce((sum, value) => sum + value, 0) : null;
   };
-
   const summary = plan.summary || plan.nutritionSummary || {};
-  normalized.calories = totalsFromMeals.calories || toNumber(plan.calories, toNumber(summary.calories, 0));
-  normalized.protein = totalsFromMeals.protein || toNumber(plan.protein, toNumber(summary.protein, 0));
-  normalized.carbs = totalsFromMeals.carbs || toNumber(plan.carbs, toNumber(summary.carbs, 0));
-  normalized.fat = totalsFromMeals.fat || toNumber(plan.fat, toNumber(summary.fat, 0));
-  normalized.planName = plan.planName || `${normalized.goal} protocol`;
+  normalized.calories = sumMealValue('calories') ?? toNumber(plan.calories ?? summary.calories, null);
+  normalized.protein = sumMealValue('protein') ?? toNumber(plan.protein ?? summary.protein, null);
+  normalized.carbs = sumMealValue('carbs') ?? toNumber(plan.carbs ?? summary.carbs, null);
+  normalized.fat = sumMealValue('fat') ?? toNumber(plan.fat ?? summary.fat, null);
+  normalized.planName = plan.planName || `${normalized.goal} meal plan`;
 
   return normalized;
 };
 
 
 
-const NUTRITION_TIPS = [
-  { icon: <Shield className="w-5 h-5" />,    color: 'text-neonCyan',    bg: 'bg-neonCyan/10',    border: 'border-neonCyan/20',    tip: 'Eat protein with every meal', detail: 'Target 0.8–1g of protein per lb of bodyweight daily to preserve and build muscle mass.' },
-  { icon: <Droplets className="w-5 h-5" />,  color: 'text-blue-400',    bg: 'bg-blue-400/10',    border: 'border-blue-400/20',    tip: 'Stay hydrated',               detail: 'Drink at least 2.5–3L of water daily. Dehydration reduces performance by up to 20%.' },
-  { icon: <TrendingUp className="w-5 h-5" />,color: 'text-neonGreen',   bg: 'bg-neonGreen/10',   border: 'border-neonGreen/20',   tip: 'Time your carbs right',       detail: 'Consume complex carbs before workouts and fast carbs post-workout for optimal recovery.' },
-  { icon: <Apple className="w-5 h-5" />,     color: 'text-orange-400',  bg: 'bg-orange-400/10',  border: 'border-orange-400/20',  tip: 'Eat whole foods first',       detail: 'Build 80% of your diet from whole, single-ingredient foods for maximum micronutrient density.' },
-];
-
 // ─── Macro Bar ────────────────────────────────────────────────────────────────
 
 const MacroBar = ({ label, value, max, colorClass, unit = 'g' }) => {
-  const pct = Math.min((value / max) * 100, 100);
+  const numericValue = Number.isFinite(Number(value)) ? Number(value) : null;
+  const pct = numericValue === null ? 0 : Math.min((numericValue / max) * 100, 100);
   return (
     <div>
       <div className="flex justify-between mb-1">
         <span className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">{label}</span>
-        <span className="text-[10px] text-gray-400 font-bold">{value}{unit}</span>
+        <span className="text-[10px] text-gray-400 font-bold">{numericValue === null ? '—' : `${numericValue}${unit}`}</span>
       </div>
       <div className="h-1.5 bg-white/8 rounded-full overflow-hidden">
         <motion.div
@@ -143,98 +139,6 @@ const MacroBar = ({ label, value, max, colorClass, unit = 'g' }) => {
           transition={{ duration: 1.2, delay: 0.3, ease: 'easeOut' }}
         />
       </div>
-    </div>
-  );
-};
-
-// ─── Water Tracker ────────────────────────────────────────────────────────────
-
-const WaterTracker = () => {
-  const [glasses, setGlasses] = useState(0);
-  const goal = 8;
-  const pct = Math.min((glasses / goal) * 100, 100);
-  return (
-    <div
-      className="rounded-2xl border border-blue-400/20 p-6"
-      style={{ background: 'rgba(59,130,246,0.05)', backdropFilter: 'blur(12px)' }}
-    >
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-8 h-8 rounded-full bg-blue-400/15 border border-blue-400/30 flex items-center justify-center">
-          <Droplets className="w-4 h-4 text-blue-400" />
-        </div>
-        <h3 className="text-sm font-black text-white font-heading uppercase tracking-widest">Water Intake</h3>
-      </div>
-
-      {/* Ring + count */}
-      <div className="flex items-center gap-6 mb-5">
-        <div className="relative w-20 h-20 shrink-0">
-          <svg className="w-full h-full -rotate-90" viewBox="0 0 80 80">
-            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(59,130,246,0.1)" strokeWidth="6" />
-            <motion.circle
-              cx="40" cy="40" r="34"
-              fill="none"
-              stroke="#60a5fa"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeDasharray={2 * Math.PI * 34}
-              initial={{ strokeDashoffset: 2 * Math.PI * 34 }}
-              animate={{ strokeDashoffset: 2 * Math.PI * 34 * (1 - pct / 100) }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-            />
-          </svg>
-          <div className="absolute inset-0 flex items-center justify-center flex-col">
-            <span className="text-xl font-black text-white font-heading">{glasses}</span>
-            <span className="text-[9px] text-gray-500 uppercase">/{goal}</span>
-          </div>
-        </div>
-
-        <div className="flex-1">
-          <p className="text-gray-400 text-xs mb-3">
-            <span className="text-blue-400 font-bold">{glasses * 250}ml</span> / {goal * 250}ml
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {Array.from({ length: goal }).map((_, i) => (
-              <motion.div
-                key={i}
-                className={`w-6 h-6 rounded-md border flex items-center justify-center transition-all ${
-                  i < glasses
-                    ? 'bg-blue-400/20 border-blue-400/40 text-blue-400'
-                    : 'bg-white/3 border-white/10 text-gray-700'
-                }`}
-                whileHover={{ scale: 1.1 }}
-                onClick={() => setGlasses(i + 1)}
-                style={{ cursor: 'pointer' }}
-              >
-                <Droplets className="w-3 h-3" />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="flex gap-2">
-        <button
-          onClick={() => setGlasses(Math.max(0, glasses - 1))}
-          className="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-white/20 transition-all flex items-center justify-center gap-1 text-xs font-bold"
-        >
-          <Minus className="w-3 h-3" /> Remove
-        </button>
-        <button
-          onClick={() => setGlasses(Math.min(goal, glasses + 1))}
-          className="flex-1 py-2 rounded-xl bg-blue-400/10 border border-blue-400/30 text-blue-400 hover:bg-blue-400/20 transition-all flex items-center justify-center gap-1 text-xs font-bold"
-        >
-          <Plus className="w-3 h-3" /> Add Glass
-        </button>
-      </div>
-      {glasses >= goal && (
-        <motion.p
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center text-neonGreen text-xs font-bold mt-3 flex items-center justify-center gap-1"
-        >
-          <CheckCircle2 className="w-3.5 h-3.5" /> Daily goal achieved!
-        </motion.p>
-      )}
     </div>
   );
 };
@@ -252,17 +156,15 @@ const ButtonSpinner = () => (
 // ─── Meal Card ────────────────────────────────────────────────────────────────
 
 const MealCard = ({ type, data, index }) => {
-  const [imgError, setImgError] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const cfg = MEAL_CONFIG[type];
 
   if (!data) return null;
 
-  const protein  = data.protein || Math.round((data.calories * 0.30) / 4);
-  const carbs    = data.carbs   || Math.round((data.calories * 0.45) / 4);
-  const fat      = data.fat     || Math.round((data.calories * 0.25) / 9);
-  const maxMacro = Math.max(protein, carbs, fat);
-  const imgSrc   = data.image   || `https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=480&q=80`;
+  const protein  = data.protein;
+  const carbs    = data.carbs;
+  const fat      = data.fat;
+  const maxMacro = Math.max(protein || 0, carbs || 0, fat || 0, 1);
 
   return (
     <motion.div
@@ -279,19 +181,9 @@ const MealCard = ({ type, data, index }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent z-10 pointer-events-none" />
         <div className={`absolute inset-0 bg-gradient-to-br ${cfg.gradient} z-5 pointer-events-none opacity-60`} />
 
-        {!imgError ? (
-          <img
-            src={imgSrc}
-            alt={type}
-            loading="lazy"
-            onError={() => setImgError(true)}
-            className="w-full h-full object-cover opacity-60 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700"
-          />
-        ) : (
-          <div className={`w-full h-full bg-gradient-to-br ${cfg.gradient} flex items-center justify-center`}>
-            <span className="text-5xl opacity-20">🍽️</span>
-          </div>
-        )}
+        <div className={`w-full h-full bg-gradient-to-br ${cfg.gradient} flex items-center justify-center`} aria-hidden="true">
+          <span className="text-5xl opacity-30">{cfg.icon}</span>
+        </div>
 
         {/* Meal label badge */}
         <div className="absolute top-3 left-3 z-20">
@@ -319,7 +211,7 @@ const MealCard = ({ type, data, index }) => {
       <div className="p-4 space-y-4">
         <div className={`inline-flex items-center gap-2 px-3 py-1.5 ${cfg.bg} rounded-lg border ${cfg.border}`}>
           <Flame className={`w-4 h-4 ${cfg.color}`} />
-          <span className={`font-black text-sm ${cfg.color}`}>{data.calories}</span>
+          <span className={`font-black text-sm ${cfg.color}`}>{data.calories ?? '—'}</span>
           <span className="text-gray-600 text-xs uppercase tracking-widest font-bold">kcal</span>
         </div>
 
@@ -413,109 +305,76 @@ export const Diet = () => {
   const [dietPlan, setDietPlan]         = useState(null);
   const [loading, setLoading]           = useState(false);
   const [fetchLoading, setFetchLoading] = useState(true);
-  const [goal, setGoal]                 = useState(user?.fitnessGoal || 'fat loss');
+  const [goal, setGoal]                 = useState(user?.fitnessGoal || '');
   const [saved, setSaved]               = useState(false);
   const [saving, setSaving]             = useState(false);
+  const [error, setError]               = useState('');
 
-  // Always show the local demo plan as fallback
   useEffect(() => {
+    let active = true;
     const fetchPlan = async () => {
-      setFetchLoading(true);
       try {
-        const token  = localStorage.getItem('token');
-        const userId = localStorage.getItem('userId');
-        if (token && userId) {
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-          const res  = await fetch(`${API_URL}/api/diet/user/${userId}`, {
-            headers: { Authorization: `Bearer ${token}` },
-          });
-          const data = await res.json();
-          if (res.ok && data.length > 0) {
-            const normalizedCandidates = data.map((plan) => normalizeDietPlan(plan, goal));
-            const latestValid = normalizedCandidates.find((p) => toNumber(p?.calories, 0) > 0);
-            const selectedPlan = latestValid || normalizedCandidates[0];
-            setDietPlan(selectedPlan);
-            if (selectedPlan?.goal) {
-              const matched = GOAL_OPTIONS.find((g) => g.value === selectedPlan.goal);
-              if (matched) setGoal(matched.value);
-            }
-            // Self-heal: if latest persisted plan is invalid/zero, regenerate immediately.
-            if (!latestValid) {
-              const regenRes = await fetch(`${API_URL}/api/diet/generate`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                body: JSON.stringify({ goal }),
-              });
-              if (regenRes.ok) {
-                const regenData = await regenRes.json();
-                const normalized = normalizeDietPlan(regenData, goal);
-                if (toNumber(normalized?.calories, 0) > 0) {
-                  setDietPlan(normalized);
-                  setSaved(false);
-                }
-              }
-            }
-            setFetchLoading(false);
-            return;
-          }
+        const token = localStorage.getItem('token');
+        const res = await fetch(apiUrl('/api/diet/user/current'), { headers: { Authorization: `Bearer ${token}` } });
+        const data = await readApiResponse(res);
+        if (!active) return;
+        if (Array.isArray(data) && data.length) {
+          const latest = normalizeDietPlan(data[0], goal);
+          setDietPlan(latest);
+          setSaved(true);
         }
-      } catch { console.error('Failed to fetch initial diet plan'); }
-      setFetchLoading(false);
+      } catch (err) {
+        if (active) setError(err.message || 'Could not load your saved meal plans.');
+      } finally {
+        if (active) setFetchLoading(false);
+      }
     };
     fetchPlan();
+    return () => { active = false; };
   }, []);
 
   const generateDiet = async () => {
+    if (!goal) { setError('Choose a fitness goal first.'); return; }
     setLoading(true);
     setSaved(false);
+    setError('');
     try {
       const token = localStorage.getItem('token');
-      if (token) {
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-        const res = await fetch(`${API_URL}/api/diet/generate`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-          body: JSON.stringify({ goal }),
-        });
-        const data = await res.json();
-        if (res.ok) { 
-          setDietPlan(normalizeDietPlan(data, goal)); 
-          setLoading(false); 
-          setSaved(false); 
-          return; 
-        }
-      }
-    } catch (err) { console.error(err); alert('Failed to connect to AI Nutrition Engine'); }
-    setLoading(false);
+      const res = await fetch(apiUrl('/api/diet/generate'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ goal }),
+      });
+      const data = await readApiResponse(res);
+      setDietPlan(normalizeDietPlan(data, goal));
+    } catch (err) { setError(err.message || 'Could not generate a meal plan.'); }
+    finally { setLoading(false); }
   };
 
   const saveCurrentPlan = async () => {
     if (!isAuthenticated || !dietPlan) return;
     setSaving(true);
+    setError('');
     try {
       const token = localStorage.getItem('token');
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-      const res = await fetch(`${API_URL}/api/diet`, {
+      const res = await fetch(apiUrl('/api/diet'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify(dietPlan),
       });
-      if (res.ok) {
-        const data = await res.json();
-        setDietPlan(normalizeDietPlan(data, goal));
-        setSaved(true);
-      }
-    } catch (err) { console.error(err); }
+      const data = await readApiResponse(res);
+      setDietPlan(normalizeDietPlan(data, goal));
+      setSaved(true);
+    } catch (err) { setError(err.message || 'Could not save your meal plan.'); }
     finally { setSaving(false); }
   };
 
-  const totalCalories = dietPlan ? (dietPlan.calories || 0) : 0;
-  const totalProtein  = dietPlan ? (dietPlan.protein || 0) : 0;
-  const totalCarbs    = dietPlan ? (dietPlan.carbs || 0) : 0;
-  const totalFat      = dietPlan ? (dietPlan.fat || 0) : 0;
+  const totalCalories = dietPlan?.calories ?? null;
+  const totalProtein  = dietPlan?.protein ?? null;
+  const totalCarbs    = dietPlan?.carbs ?? null;
+  const totalFat      = dietPlan?.fat ?? null;
 
   const activeMeals         = MEAL_SLOTS.filter((slot) => dietPlan && dietPlan[slot]);
-  const selectedGoalConfig  = GOAL_OPTIONS.find((g) => g.value === goal) || GOAL_OPTIONS[0];
 
   return (
     <Layout>
@@ -542,7 +401,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neonGreen/10 border border-neonGreen/30 text-neonGreen mb-4"
             >
               <Pizza className="w-3.5 h-3.5" />
-              <span className="text-[11px] font-bold uppercase tracking-widest">AI Nutrition Engine</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest">Meal Planning</span>
             </motion.div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-2 tracking-tighter uppercase font-syncopate">
               Nutrition{' '}
@@ -551,12 +410,12 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
               </span>
             </h1>
             <p className="text-gray-400 font-light text-lg">
-              Macronutrient-optimized fuel for your biological engine.
+              Build and save meal ideas for your selected fitness goal.
             </p>
           </div>
 
           <div className="flex gap-3 flex-wrap">
-            {isAuthenticated && (dietPlan?._isDemo || !dietPlan?._id) && !saved && (
+            {isAuthenticated && dietPlan && !dietPlan?._id && !saved && (
               <motion.button
                 onClick={saveCurrentPlan}
                 disabled={saving || loading}
@@ -578,16 +437,18 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
             <motion.button
               onClick={generateDiet}
-              disabled={loading}
+              disabled={loading || fetchLoading || !goal}
               whileHover={!loading ? { scale: 1.03, y: -2 } : {}}
               whileTap={!loading ? { scale: 0.97 } : {}}
               className="flex items-center gap-3 px-7 py-3.5 rounded-xl font-heading uppercase tracking-widest text-sm font-bold border transition-all disabled:opacity-60 text-white/70 border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.37)] backdrop-blur-md"
             >
               {loading ? <ButtonSpinner /> : <RotateCcw className="w-4 h-4" />}
-              {loading ? 'Synthesizing…' : 'Regenerate Protocol'}
+              {loading ? 'Generating…' : 'Generate meal plan'}
             </motion.button>
           </div>
         </motion.div>
+
+        {error && <p role="alert" className="mb-6 rounded-xl border border-red-400/20 bg-red-400/5 px-4 py-3 text-sm text-red-300">{error}</p>}
 
         {/* ── Two-column layout ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
@@ -604,7 +465,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                     <Zap className="w-4 h-4 text-neonGreen" />
                   </motion.div>
                 </div>
-                <h2 className="text-sm font-black text-white font-heading uppercase tracking-widest">Nutrition Protocol</h2>
+                <h2 className="text-sm font-black text-white font-heading uppercase tracking-widest">Meal plan preferences</h2>
               </div>
 
               {/* Goal selector */}
@@ -625,36 +486,28 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                         <span className={goal === g.value ? g.color : 'text-gray-600'}>{g.icon}</span>
                         <span className="text-xs font-bold uppercase tracking-wider">{g.label}</span>
                       </div>
-                      <span className={`text-[10px] font-bold ${goal === g.value ? g.color : 'text-gray-700'}`}>
-                        {g.range}
-                      </span>
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Calorie target */}
-              <div className={`p-4 rounded-xl border mb-6 ${selectedGoalConfig.border} ${selectedGoalConfig.bg}`}>
-                <p className="text-gray-500 text-[10px] uppercase tracking-widest font-bold mb-1">Target Range</p>
-                <p className={`text-2xl font-black font-heading ${selectedGoalConfig.color}`}>{selectedGoalConfig.range}</p>
-                <p className="text-gray-600 text-[10px] mt-1">Daily calorie target</p>
-              </div>
 
               {/* Generate CTA */}
               <motion.button
                 onClick={generateDiet}
-                disabled={loading}
+                disabled={loading || !goal}
                 whileHover={!loading ? { scale: 1.02, y: -2 } : {}}
                 whileTap={!loading ? { scale: 0.98 } : {}}
                 className="w-full py-4 rounded-xl font-heading font-black uppercase tracking-widest text-black text-sm transition-all disabled:opacity-60 bg-gradient-to-r from-neonGreen to-neonCyan hover:shadow-[0_0_30px_rgba(198,255,46,0.35)] flex items-center justify-center gap-2"
               >
                 {loading ? <ButtonSpinner /> : <Zap className="w-4 h-4" />}
-                {loading ? 'Synthesizing…' : 'Generate Nutrition Plan'}
+                {loading ? 'Synthesizing…' : 'Generate Meal Plan'}
               </motion.button>
             </div>
 
-            {/* Water Tracker */}
-            <WaterTracker />
+            {/* Nutrition estimate notice */}
+            <p className="mt-5 text-xs text-gray-500 leading-relaxed">Generated nutrition values are estimates. Check food labels and consult a qualified clinician for medical dietary needs.</p>
           </div>
 
           {/* ── Right output panel ── */}
@@ -680,9 +533,9 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                     <div className="absolute inset-0 bg-neonGreen/20 blur-xl rounded-full scale-150 opacity-50 group-hover:opacity-100 transition-opacity" />
                     <Salad className="w-10 h-10 text-neonGreen relative z-10" />
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-black text-white font-syncopate uppercase tracking-widest mb-4">Awaiting Synthesis</h3>
+                  <h3 className="text-2xl md:text-3xl font-black text-white font-syncopate uppercase tracking-widest mb-4">No saved meal plan</h3>
                   <p className="text-gray-400 font-light text-base md:text-lg max-w-md mx-auto mb-10 leading-relaxed">
-                    Your biological engine requires specific parameters. Generate a nutrition protocol to initialize optimization.
+                    Generate a meal plan for your selected goal. This page only displays plans you generate or save.
                   </p>
                   <motion.button
                     onClick={generateDiet}
@@ -690,7 +543,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                     whileTap={{ scale: 0.95 }}
                     className="px-8 py-4 rounded-xl font-bold uppercase tracking-widest text-sm text-black bg-gradient-to-r from-neonGreen to-neonCyan shadow-[0_0_30px_rgba(198,255,46,0.3)] transition-all flex items-center gap-3"
                   >
-                    <Zap className="w-4 h-4" /> Initialize Engine
+                    <Zap className="w-4 h-4" /> Generate meal plan
                   </motion.button>
                 </motion.div>
               )}
@@ -715,7 +568,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                         <h2 className="text-neonGreen text-xs font-black uppercase tracking-widest font-heading">AI Nutrition Plan Active</h2>
                       </div>
                       <p className="text-white font-bold text-lg capitalize font-heading">{dietPlan.planName || `${dietPlan.goal || goal} Protocol`}</p>
-                      <p className="text-gray-500 text-xs mt-0.5">{activeMeals.length} meals · {totalCalories} kcal total</p>
+                      <p className="text-gray-500 text-xs mt-0.5">{activeMeals.length} meals · {totalCalories ?? '—'} kcal estimated</p>
                     </div>
                     <div className="flex gap-2 flex-wrap">
                       {[
@@ -749,7 +602,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                     <div className="flex-1 w-full">
                       <h3 className="text-xl font-black text-white font-syncopate uppercase tracking-widest mb-1">Daily Energetic Target</h3>
                       <p className="text-gray-400 font-light mb-6">
-                        Precision optimized for:{' '}
+                        Generated for:{' '}
                         <span className="text-neonGreen font-bold capitalize">{dietPlan.goal || goal}</span>
                       </p>
                       <div className="space-y-3 max-w-sm">
@@ -762,42 +615,9 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
                     <div className="text-center bg-black/80 backdrop-blur-xl px-12 py-8 rounded-2xl border border-neonGreen/30 shadow-[0_0_50px_rgba(198,255,46,0.12)] shrink-0">
                       <p className="text-gray-500 text-xs uppercase tracking-widest font-bold mb-2">Daily Total</p>
                       <span className="text-6xl lg:text-7xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-neonGreen to-neonCyan block">
-                        {totalCalories}
+                        {totalCalories ?? '—'}
                       </span>
                       <span className="text-gray-400 font-bold uppercase tracking-widest text-sm">kcal</span>
-                    </div>
-                  </motion.div>
-
-                  {/* Nutrition Tips */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.75 }}
-                    className="space-y-4"
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="h-px flex-1 bg-white/6" />
-                      <p className="text-xs font-black uppercase tracking-widest text-gray-500">Nutrition Intelligence</p>
-                      <div className="h-px flex-1 bg-white/6" />
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {NUTRITION_TIPS.map((tip, i) => (
-                        <motion.div
-                          key={i}
-                          initial={{ opacity: 0, y: 15 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.8 + i * 0.08 }}
-                          className={`flex gap-4 p-4 rounded-2xl border ${tip.border} ${tip.bg}`}
-                        >
-                          <div className={`w-10 h-10 rounded-xl ${tip.bg} border ${tip.border} flex items-center justify-center shrink-0 ${tip.color}`}>
-                            {tip.icon}
-                          </div>
-                          <div>
-                            <p className={`text-sm font-bold ${tip.color} mb-1`}>{tip.tip}</p>
-                            <p className="text-gray-500 text-xs font-light leading-relaxed">{tip.detail}</p>
-                          </div>
-                        </motion.div>
-                      ))}
                     </div>
                   </motion.div>
 
