@@ -95,7 +95,7 @@ export const BodyTypeSection = () => {
             "Most individuals are a combination of two somatotypes. Our AI performs a 'Hybrid Analysis' to ensure your programming is precisely calibrated to your unique physiology."
           </p>
           <div className="mt-4 flex items-center justify-center gap-2">
-            <span className="text-neonCyan font-bold text-xs uppercase tracking-widest">— Fitness Wala AI Intelligence Unit</span>
+            <span className="text-neonCyan font-bold text-xs uppercase tracking-widest">— BroncoFitness Intelligence Unit</span>
           </div>
         </div>
       </div>

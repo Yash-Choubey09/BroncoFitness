@@ -222,7 +222,7 @@ export const Chatbot = () => {
       <div className="chat-layout">
         <div className="chat-sidebar hidden lg:flex">
           <div style={{ padding: '24px 20px 16px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}><Zap style={{ width: 22, height: 22, color: '#C6FF2E' }} /><span style={{ color: 'white', fontWeight: 800, fontSize: 18, fontFamily: "'Space Grotesk', sans-serif" }}>FitWala AI</span></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}><img src="/bronco-mark.svg" alt="" style={{ width: 30, height: 30, borderRadius: 8 }} /><span style={{ color: 'white', fontWeight: 800, fontSize: 18, fontFamily: "'Anton', Impact, sans-serif" }}>BroncoFitness</span></div>
           </div>
           <div className="custom-scroll" style={{ flex: 1, overflowY: 'auto', padding: '0 12px' }}>
             {FAQ_PANEL.map((item, idx) => (
@@ -244,7 +244,7 @@ export const Chatbot = () => {
           <div className="chat-messages" ref={messagesRef}>
             {!hasMessages && !isThinking ? (
               <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0 20px' }}>
-                <GeminiIcon size={64} /><h1 style={{ color: 'white', fontSize: '36px', fontWeight: 800, marginTop: 24, textAlign: 'center', fontFamily: "'Space Grotesk', sans-serif" }}>Hello, {user?.name?.split(' ')[0] || 'Athlete'}.</h1>
+                <GeminiIcon size={64} /><h1 style={{ color: 'white', fontSize: '36px', fontWeight: 800, marginTop: 24, textAlign: 'center', fontFamily: "'Anton', Impact, sans-serif" }}>Hello, {user?.name?.split(' ')[0] || 'Athlete'}.</h1>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12, marginTop: 40, width: '100%', maxWidth: 600 }}>
                   {['Chest routine', 'Is fasting good?', 'Creatine guide', 'Consistency'].map(t => (<button key={t} onClick={() => sendMessage(t)} style={{ padding: '16px 20px', borderRadius: 16, background: '#111', border: '1px solid rgba(255,255,255,0.06)', color: '#9ca3af', textAlign: 'left', fontSize: 13.5 }}>{t}</button>))}
                 </div>

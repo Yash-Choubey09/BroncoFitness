@@ -32,12 +32,9 @@ const BrandPanel = ({ isLogin }) => {
 
       {/* Logo */}
       <div className="relative z-10 flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl flex items-center justify-center"
-          style={{ background: 'linear-gradient(135deg, rgba(198,255,46,0.2), rgba(242,239,230,0.2))', border: '1px solid rgba(198,255,46,0.3)' }}>
-          <Zap className="w-4.5 h-4.5 text-[#C6FF2E]" />
-        </div>
+        <img src="/bronco-mark.svg" alt="" className="w-10 h-10 rounded-xl" />
         <span className="text-white font-black font-heading text-xl">
-          FitWala <span className="text-[#C6FF2E]">AI</span>
+          Bronco<span className="text-[#C6FF2E]">Fitness</span>
         </span>
       </div>
 
@@ -175,6 +172,10 @@ export const Auth = () => {
       <div className="flex-1 flex items-center justify-center p-6 relative overflow-hidden"
         style={{ background: 'linear-gradient(135deg, #050508 0%, #080810 100%)' }}>
 
+        <Link to="/" className="fw-auth-mobile-brand" aria-label="BroncoFitness home">
+          <img src="/bronco-mark.svg" alt="" /><span>BRONCOFITNESS</span>
+        </Link>
+
         {/* Subtle glow behind form */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(198,255,46,0.05) 0%, transparent 70%)', filter: 'blur(60px)' }} />
@@ -223,7 +224,7 @@ export const Auth = () => {
                 </h1>
               </div>
               <p className="text-gray-500 text-sm">
-                {isLogin ? 'Sign in to your FitWala AI account.' : 'Create your account and begin training smarter.'}
+                {isLogin ? 'Sign in to your BroncoFitness account.' : 'Create your account and begin training smarter.'}
               </p>
             </motion.div>
           </AnimatePresence>
@@ -340,7 +341,7 @@ export const Auth = () => {
           {/* Back to home */}
           <div className="mt-8 text-center">
             <Link to="/" className="text-xs text-gray-600 hover:text-gray-400 transition-colors flex items-center justify-center gap-1.5">
-              ← Back to FitWala AI
+              ← Back to BroncoFitness
             </Link>
           </div>
 

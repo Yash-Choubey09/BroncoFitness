@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#080908"/>
+  <g opacity=".2" stroke="#F2EFE6" stroke-width="1">
+    <path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200M0 540h1200"/>
+    <path d="M100 0v630M200 0v630M300 0v630M400 0v630M500 0v630M600 0v630M700 0v630M800 0v630M900 0v630M1000 0v630M1100 0v630"/>
+  </g>
+  <g transform="translate(72 72) scale(.75)">
+    <rect width="64" height="64" rx="15" fill="#C6FF2E"/>
+    <path fill="#080908" d="M11 45 16 34l-4-8 8 2 7-12 2 9 9-12 1 13 9 3 6 8-7 4-8-2-4 10-8 7-8-6-8 1Zm12-7 5 3 6-2 4-9-7-2-5 5-3 5Z"/>
+    <path fill="#C6FF2E" d="m41 33 6 2-2 2-5-1z"/>
+  </g>
+  <text x="138" y="105" fill="#F2EFE6" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="2">BRONCOFITNESS</text>
+  <text x="65" y="300" fill="#F2EFE6" font-family="Impact,Arial Narrow,sans-serif" font-size="125" letter-spacing="-3">TRAIN LIKE</text>
+  <text x="65" y="420" fill="#C6FF2E" font-family="Impact,Arial Narrow,sans-serif" font-size="125" letter-spacing="-3">YOU MEAN IT.</text>
+  <path d="M72 485h1056" stroke="#C6FF2E" stroke-width="2"/>
+  <text x="72" y="535" fill="#B9BAAF" font-family="monospace" font-size="18" letter-spacing="2">PERSONAL WORKOUTS · NUTRITION · PROGRESS</text>
+</svg>

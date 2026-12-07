@@ -1,0 +1,47 @@
+@media(max-width:760px){
+  .fw-app{grid-template-columns:1fr;gap:26px}
+  .fw-steps{grid-template-columns:1fr;gap:8px}
+  .fw-steps article{min-height:0;padding:18px 34px 20px 0}
+  .fw-phone-wrap{height:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 0}
+  .fw-phone{order:2;flex:none}
+  .fw-float-metric,.fw-float-week{position:relative;inset:auto;left:auto;right:auto;bottom:auto;width:min(100%,280px);max-width:280px}
+  .fw-float-metric{order:1;align-self:center}
+  .fw-float-week{order:3;align-self:center}
+  .fw-levels button{min-height:44px}
+  .fw-start-button{min-height:44px}
+  .fw-underlined-link{min-height:44px;align-items:center}
+}
+
+@media(max-width:600px){
+  .fw-hero{height:auto;max-height:none;min-height:max(660px,calc(100svh - 60px));align-items:flex-start;padding:34px 22px 172px}
+  .fw-hero-copy{width:100%;margin-top:0}
+  .fw-hero h1{font-size:clamp(64px,16.5vw,88px);line-height:.86;margin-bottom:22px}
+  .fw-hero-description{max-width:330px;font-size:14px}
+  .fw-text-link{min-height:44px}
+  .fw-hero-wordmark{bottom:142px;font-size:20vw;opacity:.32}
+  .fw-hero-hud{left:22px;right:22px;bottom:60px;height:46px;padding-top:10px;display:grid;grid-template-columns:1.12fr .82fr .9fr;align-items:start;gap:7px}
+  .fw-hero-hud .fw-live{font-size:7px;gap:5px;letter-spacing:.06em}
+  .fw-hero-hud>span:not(.fw-live){gap:3px}
+  .fw-hero-hud small{font-size:7px;letter-spacing:.06em}
+  .fw-hero-hud b{font-size:8px;letter-spacing:.04em}
+  .fw-hud-code{display:none!important}
+  .fw-scroll-cue{left:22px;right:auto;bottom:15px;font-size:8px;gap:7px}
+  .fw-side-index{right:12px;top:auto;bottom:128px;font-size:8px}
+  .fw-app{grid-template-columns:1fr;gap:24px}
+  .fw-phone-wrap{height:auto;min-height:0;gap:12px}
+  .fw-phone{height:420px;width:236px}
+  .fw-float-metric,.fw-float-week{padding:12px 14px}
+}
+
+@media(max-width:360px){
+  .fw-hero{padding-left:18px;padding-right:18px}
+  .fw-hero h1{font-size:clamp(60px,16vw,64px)}
+  .fw-hero-hud{left:18px;right:18px;grid-template-columns:1fr .72fr .78fr;gap:5px}
+  .fw-hero-hud .fw-live{font-size:6px}
+  .fw-hero-hud small{font-size:6px}
+  .fw-hero-hud b{font-size:7px}
+}
+
+.fw-footer-brand{display:flex;align-items:center;gap:9px;font:20px Anton,Impact,sans-serif;letter-spacing:.04em}
+.fw-footer-brand img{width:32px;height:32px;border-radius:8px}
+.fw-footer-brand span{font:9px var(--fw-mono);align-self:flex-start;color:var(--fw-lime)}

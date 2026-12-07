@@ -2,7 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-const FITNESS_SYSTEM_PROMPT = `You are FitWala AI — a professional, motivational AI Fitness Coach with deep expertise in:
+const FITNESS_SYSTEM_PROMPT = `You are BroncoFitness — a professional, motivational AI Fitness Coach with deep expertise in:
 - Gym workouts and exercise programming
 - Diet and nutrition plans (fat loss, muscle gain, maintenance)
 - Supplement guidance
@@ -25,14 +25,14 @@ export async function getAIResponse(userMessage, history = []) {
 
   // Build full prompt with conversation history
   const conversationHistory = history
-    .map(h => `${h.role === 'user' ? 'User' : 'FitWala AI'}: ${h.text}`)
+    .map(h => `${h.role === 'user' ? 'User' : 'BroncoFitness'}: ${h.text}`)
     .join('\n');
 
   const fullPrompt = `${FITNESS_SYSTEM_PROMPT}
 
 ${conversationHistory ? `Previous conversation:\n${conversationHistory}\n` : ''}
 User: ${userMessage}
-FitWala AI:`;
+BroncoFitness:`;
 
   const result = await model.generateContent(fullPrompt);
   const response = await result.response;

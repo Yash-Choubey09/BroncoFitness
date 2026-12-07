@@ -1,6 +1,6 @@
 /**
  * fitnessIntelligence.js
- * Comprehensive knowledge base for Fitness Wala AI
+ * Comprehensive knowledge base for BroncoFitness
  */
 
 export const FITNESS_KNOWLEDGE = {
@@ -45,7 +45,7 @@ export const FITNESS_KNOWLEDGE = {
   forearms: `**Forearm Growth:** Reverse Curls, Wrist Curls, and simply holding heavy things. They respond best to high frequency.`,
   core: `**Core Stability:** Planks, Bird-dogs, and Pallof Presses. A stable core allows you to transfer more power in the squat and bench.`,
   anabolic: `**Anabolic Intelligence:** Focus on Sleep, Protein, and Heavy Lifting. These are the natural pillars of anabolism.`,
-  default: `I am FitWala AI. Ask me about specific body parts, nutrition, or supplement timing.`
+  default: `I am BroncoFitness. Ask me about specific body parts, nutrition, or supplement timing.`
 };
 
 export const getResponse = (query) => {

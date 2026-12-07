@@ -1,4 +1,4 @@
-# FITNESS WALA AI
+# BRONCOFITNESS
 
 A production-ready full stack web application for an AI-powered fitness platform with stunning animations, interactive components, and a futuristic aesthetic. Built with React (Vite), Node.js (Express), MongoDB, TailwindCSS, Framer Motion, and Three.js.
 
@@ -48,7 +48,7 @@ Ensure you are in the project root directory (`c:\Users\LENOVO\Desktop\AGAutonom
    ```
 
 ### Step 4: Access the Application
-Access the application on - fitness-wala-ai.vercel.app
+Open the frontend at the local Vite URL printed by `npm run dev` (usually `http://localhost:5173`).
 
 ---
 *Created by Antigravity (Advanced Agentic AI).*

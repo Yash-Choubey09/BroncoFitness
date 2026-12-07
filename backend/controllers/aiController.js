@@ -19,7 +19,7 @@ const PROTOCOLS = {
   leg: `**Leg Foundation**\n\nSquats and RDLs. Depth is more important than weight for true hypertrophy.`,
   creatine: `**Creatine Guide**\n\n5g Monohydrate daily. Increases ATP and intracellular hydration. Safe and effective.`,
   belly_fat: `**Belly Fat Truth**\n\nYou cannot spot reduce. You must be in a caloric deficit until total body fat drops enough to show abs.`,
-  default: `I am FitWala AI. I can guide you on Muscle Growth, Fat Loss, and Supplement Science. Ask me about a specific body part.`
+  default: `I am BroncoFitness. I can guide you on Muscle Growth, Fat Loss, and Supplement Science. Ask me about a specific body part.`
 };
 
 const getProtocol = (msg) => {
@@ -57,7 +57,7 @@ export const chatWithAssistant = async (req, res) => {
         const response = await hf.chatCompletion({
           model: "Qwen/Qwen2.5-72B-Instruct",
           messages: [
-            { role: "system", content: "You are 'Fitness Wala AI', a professional fitness coach. Provide a concise, expert, science-based answer in Markdown." },
+            { role: "system", content: "You are 'BroncoFitness', a professional fitness coach. Provide a concise, expert, science-based answer in Markdown." },
             { role: "user", content: message }
           ],
           max_tokens: 500
@@ -82,7 +82,7 @@ export const chatWithAssistant = async (req, res) => {
     const genAI = new GoogleGenerativeAI(geminiKey);
     const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
-    const prompt = `System: You are "Fitness Wala AI", a professional coach. 
+    const prompt = `System: You are "BroncoFitness", a professional coach.
     User: "${message}". 
     Provide a concise, expert, science-based answer in Markdown.`;
 

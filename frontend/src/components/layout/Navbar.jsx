@@ -1,6 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Zap, Menu, X, User, LogOut, LayoutDashboard, Dumbbell, Apple, Bot } from 'lucide-react';
+import { Menu, X, User, LogOut, LayoutDashboard, Dumbbell, Apple, Bot } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -31,10 +30,7 @@ export const Navbar = () => {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      <nav
         className={`fw-navbar fixed w-full z-50 top-0 transition-all duration-500 ${
           isScrolled
             ? 'bg-black/85 backdrop-blur-2xl border-b border-white/[0.06] shadow-[0_1px_0_rgba(255,255,255,0.04)]'
@@ -45,14 +41,9 @@ export const Navbar = () => {
 
           {/* Logo + AI Live badge */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div
-              className="w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow-sm-cyan"
-              style={{ background: 'linear-gradient(135deg, rgba(198,255,46,0.15), rgba(242,239,230,0.15))', border: '1px solid rgba(198,255,46,0.25)' }}
-            >
-              <Zap className="w-4 h-4 text-[#C6FF2E]" />
-            </div>
+            <img src="/bronco-mark.svg" alt="" className="w-9 h-9 rounded-xl transition-transform duration-300 group-hover:scale-110" />
             <span className="text-white font-black font-heading tracking-tight text-[17px]">
-              FitWala <span className="text-[#C6FF2E]">AI</span>
+              Bronco<span className="text-[#C6FF2E]">Fitness</span>
             </span>
             {/* AI Online status pill */}
             <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-[#C6FF2E]/20 bg-[#C6FF2E]/06 text-[#C6FF2E]/80 ml-1">
@@ -74,11 +65,8 @@ export const Navbar = () => {
                 }`}
               >
                 {isActive(to) && (
-                  <motion.div
-                    layoutId="nav-pill"
+                  <span
                     className="absolute inset-0 rounded-full"
-                    style={{ background: 'linear-gradient(135deg, rgba(198,255,46,0.18), rgba(242,239,230,0.12))', border: '1px solid rgba(198,255,46,0.20)' }}
-                    transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
                   />
                 )}
                 <span className="relative z-10">{label}</span>
@@ -134,21 +122,20 @@ export const Navbar = () => {
           {/* Mobile hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden w-9 h-9 flex items-center justify-center rounded-xl border border-white/[0.08] text-gray-400 hover:text-white hover:bg-white/05 transition-all"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="site-mobile-menu"
+            className="md:hidden w-11 h-11 flex items-center justify-center rounded-xl border border-white/[0.08] text-gray-400 hover:text-white hover:bg-white/05 transition-all"
           >
             {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+      {isOpen && (
+          <div
+            id="site-mobile-menu"
             className="fixed top-[60px] left-4 right-4 z-40 md:hidden rounded-2xl overflow-hidden"
             style={{ background: 'rgba(10,10,15,0.97)', border: '1px solid rgba(255,255,255,0.08)', backdropFilter: 'blur(24px)' }}
           >
@@ -184,9 +171,8 @@ export const Navbar = () => {
                 </>
               )}
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 };

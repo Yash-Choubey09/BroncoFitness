@@ -139,7 +139,7 @@ export const ChatbotPreviewSection = () => {
                 <div className="flex-1 flex items-center justify-center">
                   <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/8">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#C6FF2E] animate-pulse" />
-                    <span className="text-[11px] text-gray-400 font-medium">FitWala AI — Live</span>
+                    <span className="text-[11px] text-gray-400 font-medium">BroncoFitness — Live</span>
                   </div>
                 </div>
                 <Bot className="w-4 h-4 text-[#C6FF2E]" />
