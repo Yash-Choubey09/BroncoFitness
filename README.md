@@ -42,7 +42,7 @@ Ensure you are in the project root directory (`c:\Users\LENOVO\Desktop\AGAutonom
    ```bash
    npm install
    ```
-3. Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` to the deployed API origin (for local development, `http://localhost:5000`). Rebuild the frontend after changing this value.
+3. Copy `frontend/.env.example` to `frontend/.env` for local development (`VITE_API_URL=http://localhost:5000`). Production Vercel builds call `/api/*` through `frontend/vercel.json`, so they do not need a `VITE_API_URL` setting.
 4. Start the Vite development server:
    ```bash
    npm run dev

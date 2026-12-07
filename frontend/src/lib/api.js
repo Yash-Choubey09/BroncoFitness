@@ -1,7 +1,7 @@
 const configuredApiBase = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
-// Production on Vercel uses a same-origin /api rewrite to avoid browser CORS failures.
-export const API_BASE_URL = configuredApiBase || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+// Production uses Vercel's same-origin /api rewrite. VITE_API_URL is only used in local development.
+export const API_BASE_URL = import.meta.env.DEV ? configuredApiBase || 'http://localhost:5000' : '';
 
 export function apiUrl(path) {
   return `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
