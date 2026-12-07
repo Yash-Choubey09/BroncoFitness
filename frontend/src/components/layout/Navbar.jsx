@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, User, LogOut, LayoutDashboard, Dumbbell, Apple, Bot } from 'lucide-react';
+import { Zap, Menu, X, User, LogOut, LayoutDashboard, Dumbbell, Apple, Bot } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 
