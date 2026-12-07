@@ -16,10 +16,12 @@ import trackerRoutes from './routes/trackerRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = [...new Set([
+  'http://localhost:5173',
+  'https://fitness-wala-ai.vercel.app',
+  'https://broncofitness.vercel.app',
+  ...(process.env.CLIENT_URL || '').split(',').map((origin) => origin.trim()),
+].filter(Boolean))];
 
 // Middleware
 app.use(express.json({ limit: '1mb' }));

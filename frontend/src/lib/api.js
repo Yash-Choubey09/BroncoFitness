@@ -1,11 +1,9 @@
 const configuredApiBase = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
+// Production on Vercel uses a same-origin /api rewrite to avoid browser CORS failures.
 export const API_BASE_URL = configuredApiBase || (import.meta.env.DEV ? 'http://localhost:5000' : '');
 
 export function apiUrl(path) {
-  if (!API_BASE_URL && !import.meta.env.DEV) {
-    throw new Error('The authentication service is not configured. Set VITE_API_URL to your backend URL and redeploy.');
-  }
   return `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
